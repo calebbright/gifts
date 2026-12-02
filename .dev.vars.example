@@ -1,0 +1,18 @@
+# Local secrets for `npm run dev` (wrangler dev). .dev.vars never goes into git.
+# CONTRIBUTING.md, "Get the repo and run it on your computer", has every step: copy this file to .dev.vars,
+# make each key, paste it after the = sign, save, then type  npm run dev  and press Return.
+# In production these are Worker secrets, set with: wrangler secret put <NAME>
+
+# Encrypts API keys saved in the admin page (AES-GCM). To make one: in the terminal, in the repo folder, type
+#   node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+# and press Return (Enter on Windows). Copy the line it prints and paste it after SETTINGS_KEY=
+SETTINGS_KEY=
+
+# Locally there is no Cloudflare Access in front of the Worker, so staff routes answer 401.
+# Test them against the deployed Worker, or add a development bypass that only runs under wrangler dev.
+
+# Only for an app that signs in to Entra directly (src/entra.js, docs/SETUP.md section 7). Not used with Access.
+# ENTRA_CLIENT_SECRET=
+# At least 32 random characters. Make one with the same node command as SETTINGS_KEY above, then remove the #
+# at the start of the SESSION_KEY line and paste it after the = sign.
+# SESSION_KEY=
