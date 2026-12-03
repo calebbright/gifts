@@ -1,43 +1,36 @@
-// Cloudflare Worker configuration. Change "name", the route and ACCESS_AUD when you start a new repo from the
-// template, and record every binding in docs/CONFIGURATION.md.
+// Cloudflare Worker configuration for the present list at gifts.brightco.au (Bright Co Cloudflare account).
+// Record every binding in docs/CONFIGURATION.md.
 {
-  "name": "app",
-  "main": "src/index.js",
-  "compatibility_date": "2026-09-01",
-  "compatibility_flags": ["nodejs_compat"],
+  "name": "gift-list",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-11-01",
+  "account_id": "4720a0f8c12a2eedd510a9d67c733bd3",
+  "workers_dev": false,
 
-  // Static frontend. The Worker runs first for the staff-only paths, so the Access JWT is checked before
-  // anything is served.
-  "assets": {
-    "directory": "public",
-    "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/admin", "/admin/*"]
-  },
-
-  // The public address. The zone must be in the Think Technology Australia account; the first deploy creates the
-  // DNS record and certificate.
+  // The public address. The first deploy created the DNS record and certificate in the brightco.au zone.
   "routes": [
-    { "pattern": "app.ttaconnect.com.au", "custom_domain": true }
+    { "pattern": "gifts.brightco.au", "custom_domain": true }
   ],
 
-  // Add the database and bucket when the app needs them (docs/SETUP.md step 3), then set the D1_DATABASE
-  // repository variable so the Deploy workflow applies migrations.
-  // "d1_databases": [
-  //   { "binding": "DB", "database_name": "app", "database_id": "<from wrangler d1 create app>" }
-  // ],
-  // "r2_buckets": [
-  //   { "binding": "FILES", "bucket_name": "app-files" }
-  // ],
+  // Presents, users, history and theme images.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "gift-list",
+      "database_id": "29eb3d0a-9395-4d83-97e1-ab9e318c7983",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // The page is one HTML file bundled into the Worker as text, so there is no static asset upload.
+  "rules": [
+    { "type": "Text", "globs": ["**/*.html"], "fallthrough": false }
+  ],
 
   "observability": { "enabled": true },
 
-  // Non-secret settings only. Secrets are set with `wrangler secret put` (docs/SETUP.md).
-  // BUILD and COMMIT are overwritten by the Deploy workflow on every deploy.
+  // Non-secret settings only. BUILD and COMMIT are overwritten by the Deploy workflow on every deploy.
   "vars": {
-    "ACCESS_TEAM_DOMAIN": "mytta.cloudflareaccess.com",
-    "ACCESS_AUD": "",
-    // Only for direct Entra sign-in (src/entra.js, docs/SETUP.md section 7): the app registration's client ID.
-    // "ENTRA_CLIENT_ID": "",
     "BUILD": "dev",
     "COMMIT": ""
   }

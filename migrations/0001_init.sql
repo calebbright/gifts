@@ -1,22 +1,40 @@
--- First D1 migration. Applied by the Deploy workflow once the D1 database is bound and the D1_DATABASE repository
--- variable is set. Never edit a migration that has shipped: add 0002_<what>.sql instead.
-
--- API keys and other settings saved in the admin page. Secret values are AES-GCM encrypted with the SETTINGS_KEY
--- Worker secret before they are written here.
-CREATE TABLE IF NOT EXISTS settings (
-  key TEXT PRIMARY KEY,
-  value TEXT NOT NULL,
-  encrypted INTEGER NOT NULL DEFAULT 0,
-  updated_by TEXT,
-  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL UNIQUE COLLATE NOCASE,
+  is_admin INTEGER NOT NULL DEFAULT 0,
+  active INTEGER NOT NULL DEFAULT 1,
+  token_hash TEXT UNIQUE,
+  link_created_at TEXT,
+  last_seen_at TEXT,
+  created_at TEXT NOT NULL,
+  created_by INTEGER
 );
 
--- Every admin change, with the staff member's email from the Access token.
-CREATE TABLE IF NOT EXISTS audit_log (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  at TEXT NOT NULL DEFAULT (datetime('now')),
-  email TEXT NOT NULL,
+CREATE TABLE IF NOT EXISTS presents (
+  id INTEGER PRIMARY KEY,
+  number INTEGER NOT NULL UNIQUE,
+  recipient TEXT NOT NULL,
+  giver TEXT NOT NULL,
+  message TEXT NOT NULL DEFAULT '',
+  deleted INTEGER NOT NULL DEFAULT 0,
+  version INTEGER NOT NULL DEFAULT 1,
+  created_at TEXT NOT NULL,
+  created_by INTEGER NOT NULL,
+  updated_at TEXT NOT NULL,
+  updated_by INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS history (
+  id INTEGER PRIMARY KEY,
+  present_id INTEGER NOT NULL,
+  number INTEGER NOT NULL,
   action TEXT NOT NULL,
-  detail TEXT
+  user_id INTEGER NOT NULL,
+  user_name TEXT NOT NULL,
+  at TEXT NOT NULL,
+  changes TEXT
 );
-CREATE INDEX IF NOT EXISTS audit_log_at ON audit_log (at);
+
+CREATE INDEX IF NOT EXISTS idx_history_present ON history(present_id);
+CREATE INDEX IF NOT EXISTS idx_history_at ON history(at);
+CREATE INDEX IF NOT EXISTS idx_presents_names ON presents(recipient COLLATE NOCASE, giver COLLATE NOCASE);
