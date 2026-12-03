@@ -7,6 +7,16 @@ minutes after its PR merges.
 
 Format per entry: what changed, why, and any operator action needed.
 
+## Build 261203.2 (PR 2)
+
+### Changed
+- The CI and Deploy workflows use `actions/checkout@v5` and
+  `actions/setup-node@v5`. These run on Node.js 24, so GitHub no longer warns
+  that Node.js 20 is deprecated. The app does not change.
+
+### Operator actions
+- None.
+
 ## Build 261203.1 (PR 1)
 
 ### Changed

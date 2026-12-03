@@ -25,9 +25,9 @@ jobs:
       D1_DATABASE: ${{ vars.D1_DATABASE }}
       APP_HOST: ${{ vars.APP_HOST }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with: { persist-credentials: false }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm test
