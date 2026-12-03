@@ -3,8 +3,8 @@ name: Deploy
 # Can also be run by hand from the Actions tab (main only).
 #
 # Off until the repository variable DEPLOY_ENABLED is "true" and the secrets CLOUDFLARE_API_TOKEN and
-# CLOUDFLARE_ACCOUNT_ID are set (docs/SETUP.md). The template repo itself never deploys.
-# Optional variables: D1_DATABASE (applies migrations) and APP_HOST (checks the live build after the deploy).
+# CLOUDFLARE_ACCOUNT_ID (Bright Co) are set (docs/SETUP.md section 1).
+# Variables: D1_DATABASE = gift-list (applies migrations) and APP_HOST = gifts.brightco.au (checks the live build).
 on:
   push:
     branches: [main]

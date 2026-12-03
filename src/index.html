@@ -1,0 +1,1389 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1aa3e0">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Present List">
+<title>Present List</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='24' width='48' height='34' rx='4' fill='%23c8102e'/%3E%3Crect x='4' y='16' width='56' height='12' rx='3' fill='%23a50d25'/%3E%3Crect x='28' y='16' width='8' height='42' fill='%23d4a537'/%3E%3Cpath d='M32 16c-6-10-18-8-14 0M32 16c6-10 18-8 14 0' stroke='%23d4a537' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green-900:#0a2a20; --green-800:#0f3d2e; --green-700:#165a43; --green-100:#e3efe8;
+  --red-700:#a50d25; --red-600:#c8102e; --red-100:#fbe5e8;
+  --gold-500:#d4a537; --gold-300:#ecd08a;
+  --cream:#fdf6e6; --sky:#1aa3e0; --sand:#f2d49b; --paper:#ffffff; --ink:#1d2a24; --muted:#5d6b64; --line:#e7dfcf;
+  --shadow:0 2px 10px rgba(15,61,46,.10);
+  --radius:16px;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --cream:#0b1f18; --paper:#13302a; --ink:#f3efe4; --muted:#a8b8af; --line:#24473b;
+    --green-100:#1b3d32; --red-100:#3a1b21; --shadow:0 2px 12px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --cream:#0b1f18; --paper:#13302a; --ink:#f3efe4; --muted:#a8b8af; --line:#24473b;
+  --green-100:#1b3d32; --red-100:#3a1b21; --shadow:0 2px 12px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Aptos","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:var(--cream); color:var(--ink); font-size:16px; line-height:1.45;
+  min-height:100vh; -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(84px + var(--safe-b));
+}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.hidden{display:none !important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- header: summer beach scene ---------- */
+header.top{position:relative;background:var(--sand);color:var(--green-900);padding:0 0 20px}
+header.top::after{ /* Christmas bunting */
+  content:""; position:absolute; left:0; right:0; bottom:0; height:8px;
+  background:repeating-linear-gradient(90deg,var(--red-600) 0 18px,var(--gold-500) 18px 36px,var(--green-700) 36px 54px);
+}
+.scene{position:relative;height:clamp(190px,21.25vw,300px);overflow:hidden}
+.scene-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.brand{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:flex-start;gap:10px;padding:14px 16px;color:#fff;text-shadow:0 2px 6px rgba(0,60,100,.5)}
+.brand h1{font-family:"Mountains of Christmas",cursive;font-size:32px;margin:0;line-height:1;letter-spacing:.5px}
+.brand .who{margin-left:auto;font-size:13px;text-align:right}
+.brand .who b{display:block;font-size:15px}
+.stats{display:flex;gap:8px;padding:0 16px;margin:-6px auto 0;max-width:720px;position:relative;z-index:2}
+.stat{flex:1;background:rgba(255,255,255,.82);border:1px solid #fff;border-radius:12px;padding:8px 10px;box-shadow:0 2px 6px rgba(150,100,30,.15)}
+.stat b{display:block;font-size:22px;line-height:1.1;color:var(--red-600)}
+.stat span{font-size:12px;font-weight:700}
+@media (prefers-reduced-motion: no-preference){
+  .rays{animation:spin 40s linear infinite;transform-box:fill-box;transform-origin:center}
+  .wave1{animation:drift 5s linear infinite}
+  .wave2{animation:drift 7s linear infinite reverse}
+  .hop{animation:hop 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}
+  .wave-arm{animation:wave 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:100% 100%}
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{to{transform:translateX(-24px)}}
+@keyframes hop{0%,55%,100%{transform:translateY(0)}25%{transform:translateY(-14px)}}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
+
+/* ---------- layout ---------- */
+main{max-width:720px;margin:0 auto;padding:14px 16px 24px}
+.toolbar{display:flex;gap:8px;position:sticky;top:0;z-index:5;background:var(--cream);padding:10px 0}
+.search{flex:1;position:relative}
+.search input{width:100%;padding:12px 14px 12px 40px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);outline:none}
+.search input:focus{border-color:var(--green-700)}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.55}
+.chip{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+.chip.on{background:var(--green-800);border-color:var(--green-800);color:#fff}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+
+/* ---------- present card ---------- */
+.list{display:grid;gap:10px}
+.card{
+  display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:12px;box-shadow:var(--shadow);position:relative
+}
+.card:active{transform:scale(.99)}
+.tag{
+  flex:none;width:56px;height:56px;border-radius:14px;display:grid;place-items:center;
+  background:var(--red-600);color:#fff;font-weight:800;font-size:22px;position:relative;
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)
+}
+.tag::before,.tag::after{content:"";position:absolute;background:var(--gold-500);opacity:.9}
+.tag::before{left:50%;top:0;bottom:0;width:6px;transform:translateX(-50%)}
+.tag::after{top:50%;left:0;right:0;height:6px;transform:translateY(-50%)}
+.tag span{position:relative;z-index:1;background:var(--red-600);padding:0 4px;border-radius:6px;line-height:1.15}
+.card.removed .tag,.card.removed .tag span{background:#8c8c8c}
+.card .body{flex:1;min-width:0}
+.line1{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:15px}
+.line1 .lbl{color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-right:3px}
+.line1 b{font-size:16px}
+.msg{margin-top:6px;font-style:italic;color:var(--ink);opacity:.9;white-space:pre-wrap;word-break:break-word;
+     background:var(--green-100);border-left:3px solid var(--gold-500);padding:6px 9px;border-radius:6px;font-size:14px}
+.meta{margin-top:6px;font-size:12px;color:var(--muted)}
+.build-no{text-align:center;margin-top:18px}
+.empty{text-align:center;color:var(--muted);padding:40px 16px}
+.empty .big{font-size:44px}
+
+/* ---------- people ---------- */
+.group{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:12px;box-shadow:var(--shadow)}
+.group h3{margin:0 0 8px;display:flex;align-items:center;gap:8px;font-size:17px}
+.group h3 .count{margin-left:auto;background:var(--green-100);color:var(--green-700);border-radius:999px;padding:2px 10px;font-size:13px}
+.nums{display:flex;flex-wrap:wrap;gap:6px}
+.num{border:none;background:var(--red-600);color:#fff;font-weight:800;border-radius:8px;padding:4px 9px;font-size:14px}
+.num small{font-weight:600;opacity:.85;margin-left:4px}
+.seg{display:flex;background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:3px;margin-bottom:12px}
+.seg button{flex:1;border:none;background:none;border-radius:999px;padding:8px;font-weight:700}
+.seg button.on{background:var(--green-800);color:#fff}
+
+/* ---------- activity ---------- */
+.feed{display:grid;gap:8px}
+.ev{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.ev .when{color:var(--muted);font-size:12px}
+.ev .act{font-weight:800}
+.ev .act.created{color:var(--green-700)} .ev .act.updated{color:#9a6b00} .ev .act.removed{color:var(--red-600)} .ev .act.restored{color:var(--green-700)}
+.chg{margin-top:4px;font-size:13px;color:var(--muted)}
+.chg s{opacity:.7}
+
+/* ---------- admin ---------- */
+.user{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.avatar{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--green-700)}
+.user.off{opacity:.55}
+.user .u-body{flex:1;min-width:0}
+.user .u-name{font-weight:800}
+.badge{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.badge.admin{background:var(--gold-300);color:#5a4200}
+.badge.off{background:#ccc;color:#333}
+.badge.child{background:#cfeefc;color:#0a5a80}
+.roles{display:grid;gap:8px;margin-bottom:12px}
+.role{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--cream)}
+.role input{width:20px;height:20px;margin-top:2px;accent-color:var(--green-700)}
+.role b{display:block}
+.role small{color:var(--muted)}
+.role:has(input:checked){border-color:var(--green-700)}
+.child-note{background:#e3f6fd;border:1px solid #b6e3f5;color:#0a4a6a;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+body.child [data-view="open"]{display:none}
+.u-meta{font-size:12px;color:var(--muted)}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px}
+.section-title h2{font-size:18px;margin:0}
+
+/* ---------- buttons ---------- */
+.btn{border:none;border-radius:12px;padding:12px 16px;font-weight:800;font-size:16px}
+.btn.primary{background:var(--red-600);color:#fff}
+.btn.primary:active{background:var(--red-700)}
+.btn.green{background:var(--green-800);color:#fff}
+.btn.ghost{background:transparent;border:1.5px solid var(--line)}
+.btn.danger{background:transparent;color:var(--red-600);border:1.5px solid var(--red-600)}
+.btn.small{padding:8px 12px;font-size:14px;border-radius:10px}
+.btn[disabled]{opacity:.6}
+.row{display:flex;gap:8px}
+.row .btn{flex:1}
+
+.fab{
+  position:fixed;right:16px;bottom:calc(80px + var(--safe-b));z-index:20;
+  width:62px;height:62px;border-radius:50%;border:3px solid var(--gold-500);
+  background:var(--red-600);color:#fff;font-size:34px;line-height:1;box-shadow:0 6px 18px rgba(200,16,46,.4)
+}
+
+/* ---------- bottom nav ---------- */
+nav.tabs{
+  position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--paper);border-top:1px solid var(--line);
+  display:flex;padding:6px 6px calc(6px + var(--safe-b));box-shadow:0 -2px 10px rgba(0,0,0,.06)
+}
+nav.tabs button{flex:1;border:none;background:none;padding:6px 2px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;color:var(--muted)}
+nav.tabs button svg{width:24px;height:24px}
+nav.tabs button.on{color:var(--red-600);background:var(--red-100)}
+
+/* ---------- sheet ---------- */
+.scrim{position:fixed;inset:0;background:rgba(5,20,15,.5);z-index:40;opacity:0;transition:opacity .2s}
+.scrim.show{opacity:1}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:41;max-height:92vh;overflow:auto;
+  background:var(--paper);border-radius:22px 22px 0 0;padding:8px 16px calc(18px + var(--safe-b));
+  transform:translateY(100%);transition:transform .25s ease,visibility 0s linear .25s;max-width:720px;margin:0 auto;visibility:hidden
+}
+.sheet.show{transform:none;visibility:visible;transition:transform .25s ease}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 12px}
+.sheet h2{margin:0 0 12px;font-size:20px;display:flex;align-items:center;gap:10px}
+.field{margin-bottom:12px}
+.field label{display:block;font-weight:800;font-size:14px;margin-bottom:5px}
+.field input,.field textarea{
+  width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--cream);outline:none;font-size:16px
+}
+.field input:focus,.field textarea:focus{border-color:var(--green-700)}
+.field textarea{min-height:92px;resize:vertical}
+.hint{font-size:12px;color:var(--muted);margin-top:4px}
+.alert{border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+.alert.warn{background:#fff4d6;color:#5a4200;border:1px solid var(--gold-300)}
+.alert.err{background:var(--red-100);color:var(--red-700);border:1px solid #f3b9c2}
+:root[data-theme="dark"] .alert.warn{background:#3b3214;color:#f6e2a6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .alert.warn{background:#3b3214;color:#f6e2a6}}
+.dup{display:flex;gap:10px;align-items:center;margin-top:8px}
+.dup .tag{width:40px;height:40px;font-size:16px;border-radius:10px}
+.success{text-align:center;padding:6px 0 4px}
+.success .tag{width:120px;height:120px;font-size:48px;border-radius:26px;margin:6px auto 12px}
+.success p{margin:6px 0 14px}
+.linkbox{word-break:break-all;background:var(--cream);border:1.5px dashed var(--gold-500);border-radius:12px;padding:10px;font-size:14px;margin:8px 0 12px}
+.hist{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.hist h3{font-size:15px;margin:0 0 8px}
+.switch{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:12px}
+.switch input{width:22px;height:22px;accent-color:var(--green-700)}
+
+/* ---------- opened badges ---------- */
+.pill{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;background:var(--green-100);color:var(--green-700)}
+.card.opened .tag,.card.opened .tag span{background:var(--green-700)}
+.num.opened{background:var(--green-700)}
+.ev .act.opened{color:var(--green-700)} .ev .act.unopened{color:#9a6b00}
+.scene-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom}
+
+
+/* ---------- menu ---------- */
+.menu-list{display:grid;gap:8px}
+.menu-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--cream);border:1.5px solid var(--line);border-radius:14px;padding:14px;font-weight:800;font-size:16px;text-decoration:none}
+.menu-item svg{width:24px;height:24px;color:var(--red-600);flex:none}
+.menu-item small{display:block;font-weight:600;color:var(--muted);font-size:13px}
+
+/* ---------- present opening ---------- */
+.open-top{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
+.open-top h2{font-family:"Mountains of Christmas",cursive;font-size:30px;margin:0;color:var(--red-600);line-height:1}
+.progress{margin-left:auto;text-align:right;font-size:13px;font-weight:700;color:var(--muted);min-width:120px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:4px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green-700),var(--gold-500));transition:width .4s}
+.numdisplay{background:var(--paper);border:2px solid var(--line);border-radius:20px;height:96px;display:grid;place-items:center;font-size:56px;font-weight:800;color:var(--red-600);box-shadow:var(--shadow);letter-spacing:2px}
+.numdisplay .ph{font-size:20px;color:var(--muted);font-weight:700;letter-spacing:0}
+.numdisplay.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.padmsg{min-height:24px;text-align:center;font-weight:700;color:var(--red-600);margin:8px 0;font-size:15px}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:420px;margin:0 auto}
+.keypad button{height:64px;border-radius:18px;border:1.5px solid var(--line);background:var(--paper);font-size:28px;font-weight:800;box-shadow:var(--shadow)}
+.keypad button:active{transform:scale(.96)}
+.keypad .go{background:var(--red-600);border-color:var(--red-600);color:#fff;font-size:20px}
+.keypad .del{font-size:22px;color:var(--muted)}
+.random{display:block;width:100%;max-width:420px;margin:12px auto 0;height:56px;font-size:18px;border-radius:18px}
+.left{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.left summary{font-weight:800;cursor:pointer}
+.left .nums{margin-top:10px}
+.stage{display:grid;place-items:center;padding:4px 0 12px}
+.flip{width:min(80vw,340px,calc((100dvh - 290px) * .75));aspect-ratio:3/4;perspective:1400px;cursor:pointer;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.5) rotate(-8deg);opacity:0}}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:18px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 12px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;background:#fff}
+.face.back{transform:rotateY(180deg)}
+.front .art{position:relative;flex:0 0 58%;overflow:hidden}
+.front .art svg,.front .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.front .tag{position:absolute;top:10px;left:10px;width:52px;height:52px;font-size:20px;z-index:2;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.front .panel{flex:1;padding:12px 18px 14px;display:flex;flex-direction:column;justify-content:center;gap:2px;border-top:5px solid rgba(255,255,255,.35)}
+.front .lab{font-family:"Mountains of Christmas",cursive;font-size:22px;line-height:1}
+.front .nm{font-weight:800;line-height:1.1;word-break:break-word;margin-bottom:6px}
+.back{background:#fffaf0;background-size:cover;background-position:center}
+.back .inside{flex:1;display:grid;place-items:center;padding:34px 26px;text-align:center;overflow:auto}
+.back .words{font-family:"Caveat",cursive;font-weight:600;color:#3b2a1a;white-space:pre-wrap;word-break:break-word;line-height:1.2}
+.back .hol{position:absolute;width:70px;height:46px}
+.opened-note{text-align:center;font-size:14px;color:var(--green-700);font-weight:700;min-height:20px;margin-bottom:10px}
+body.opening header.top{display:none}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-20px);opacity:0;z-index:60;
+  background:var(--green-900);color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;transition:all .2s;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+
+/* ---------- sign in ---------- */
+.gate{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:linear-gradient(#1aa3e0,#a8e6f7 70%);color:#fff;text-align:center}
+.gate-text{flex:1;display:grid;place-items:center;padding:32px 24px 0;text-shadow:0 2px 8px rgba(0,60,100,.5)}
+.gate h1{font-family:"Mountains of Christmas",cursive;font-size:48px;margin:0 0 8px}
+.gate p{max-width:340px;margin:8px auto;font-weight:600}
+.gate .scene{height:260px;flex:none}
+
+@media (min-width:700px){
+  .brand h1{font-size:40px}
+  .list{grid-template-columns:1fr 1fr}
+  .fab{right:calc(50% - 340px)}
+}
+</style>
+</head>
+<body>
+
+<div id="gate" class="gate hidden">
+  <div class="gate-text"><div>
+    <h1>Present List</h1>
+    <p id="gateMsg">G'day! This list is private. Open the magic link you were sent to get in.</p>
+    <p style="font-size:14px">No link? Ask whoever runs the list to send you one.</p>
+  </div></div>
+  <div class="scene" id="sceneGate"></div>
+</div>
+
+<div id="app" class="hidden">
+  <header class="top">
+    <div class="scene" id="sceneTop"></div>
+    <div class="brand">
+      <h1>Present List</h1>
+      <div class="who"><span>Signed in as</span><b id="meName"></b></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="stTotal">0</b><span>presents</span></div>
+      <div class="stat"><b id="stFor">0</b><span id="stForLbl">people getting gifts</span></div>
+      <div class="stat"><b id="stDays">0</b><span id="stDaysLbl">sleeps to Christmas</span></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Presents -->
+    <section id="view-presents">
+      <div class="toolbar">
+        <label class="search">
+          <span class="sr">Search</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Search number, name or message" autocomplete="off" inputmode="search">
+        </label>
+      </div>
+      <div class="filters" id="sortChips">
+        <button class="chip on" data-sort="number">By number</button>
+        <button class="chip" data-sort="recipient">By who it's for</button>
+        <button class="chip" data-sort="giver">By who it's from</button>
+        <button class="chip" data-sort="recent">Recently changed</button>
+        <button class="chip" id="notOpenedChip">Not opened yet</button>
+      </div>
+      <div id="childNote" class="child-note hidden">🎁 This list only shows the presents <b>you</b> added. Everyone else's stay a surprise!</div>
+      <div id="activeFilter" class="hidden" style="margin-bottom:10px"></div>
+      <div class="list" id="list"></div>
+    </section>
+
+    <!-- Present opening -->
+    <section id="view-open" class="hidden">
+      <div class="open-top">
+        <h2>Present opening</h2>
+        <div class="progress"><div class="bar"><i id="openBar"></i></div><span id="openCount">0 of 0 opened</span></div>
+      </div>
+      <div id="openPad">
+        <div class="numdisplay" id="numDisplay" aria-live="polite"><span class="ph">Type the present number</span></div>
+        <div class="padmsg" id="padMsg"></div>
+        <div class="keypad" id="keypad">
+          <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+          <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+          <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+          <button data-k="del" class="del" aria-label="Delete">⌫</button><button data-k="0">0</button><button data-k="go" class="go">Show</button>
+        </div>
+        <button class="btn green random" id="randomBtn">🎲 Pick a random present</button>
+        <details class="left" id="leftBox"><summary id="leftSummary">Still to open</summary><div class="nums" id="leftNums"></div></details>
+      </div>
+      <div id="openCard" class="hidden">
+        <div class="stage"><div class="flip" id="flip"><div class="flip-inner">
+          <div class="face front" id="cardFront"></div>
+          <div class="face back" id="cardBack"></div>
+        </div></div></div>
+        <div class="opened-note" id="openedNote"></div>
+        <div class="row"><button class="btn green" id="msgBtn">💌 Message</button><button class="btn primary" id="openedBtn">Mark as opened</button></div>
+        <button class="btn ghost" id="nextBtn" style="width:100%;margin-top:10px">Next present</button>
+      </div>
+    </section>
+
+    <!-- People -->
+    <section id="view-people" class="hidden">
+      <div class="seg" id="peopleSeg">
+        <button class="on" data-mode="recipient">Who it's for</button>
+        <button data-mode="giver">Who it's from</button>
+      </div>
+      <div class="list" id="people"></div>
+    </section>
+
+    <!-- Activity -->
+    <section id="view-activity" class="hidden">
+      <div class="section-title"><h2>Recent changes</h2><a class="btn ghost small" href="/api/export.csv">Download list (CSV)</a></div>
+      <div class="feed" id="feed"></div>
+    </section>
+
+    <!-- Admin -->
+    <section id="view-admin" class="hidden">
+      <div class="section-title"><h2>Users</h2><button class="btn green small" id="addUserBtn">+ Add user</button></div>
+      <p class="hint" style="margin-top:-4px">Each user gets their own magic link. Making a new link stops the old one working.</p>
+      <div class="feed" id="users"></div>
+      <div class="section-title"><h2>Removed presents</h2></div>
+      <p class="hint" style="margin-top:-4px">Removed presents keep their number, so it is never used again.</p>
+      <div class="list" id="removed"></div>
+      <div style="margin-top:24px"><a class="btn ghost small" href="/logout">Sign out on this device</a></div>
+    </section>
+  </main>
+
+  <button class="fab" id="fab" aria-label="Add a present">+</button>
+
+  <nav class="tabs" id="tabs">
+    <button class="on" data-view="presents">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M2 7h20v3H2zM12 7v14M12 7C9 2 5 4 7.5 7M12 7c3-5 7-3 4.5 0"/></svg>
+      Presents</button>
+    <button data-view="open">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      Open</button>
+    <button data-menu="1" id="menuTab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      Menu</button>
+  </nav>
+</div>
+
+<div class="scrim hidden" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheetBody"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<datalist id="names"></datalist>
+
+<script>
+// ---- Aussie summer Christmas beach scene ----
+const roo = (x, y, s, flip, hat = true, c = ['#b5642a', '#9a5222', '#e8b27c', '#2a1a10']) => `<g transform="translate(${x} ${y}) scale(${flip ? -s : s} ${s})">
+  <path fill="${c[1]}" d="M-3 -19 C-14 -12 -27 -4 -42 -1 C-41 1 -38 1.5 -35 1.2 C-22 0 -9 -4 0 -9 Z"/>
+  <path fill="${c[1]}" d="M9 -38 L14 -30" stroke="${c[1]}" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="-1" cy="-15" rx="11" ry="13" transform="rotate(-25 -1 -15)" fill="${c[0]}"/>
+  <path fill="${c[0]}" d="M-8 -5 L19 -3.5 C22 -3 22 1 19 1 L-9 1 C-12 1 -12 -5 -8 -5 Z"/>
+  <ellipse cx="3" cy="-31" rx="9.5" ry="19" transform="rotate(22 3 -31)" fill="${c[0]}"/>
+  <ellipse cx="7" cy="-31" rx="5" ry="13" transform="rotate(22 7 -31)" fill="${c[2]}"/>
+  <ellipse cx="7" cy="-60" rx="2.6" ry="7" transform="rotate(-18 7 -60)" fill="${c[0]}"/>
+  <ellipse cx="7" cy="-60" rx="1.1" ry="4.5" transform="rotate(-18 7 -60)" fill="${c[2]}"/>
+  <ellipse cx="13" cy="-51" rx="7.5" ry="6.2" fill="${c[0]}"/>
+  <ellipse cx="20" cy="-48.5" rx="6.5" ry="3.8" transform="rotate(18 20 -48.5)" fill="${c[0]}"/>
+  <circle cx="25.5" cy="-46.5" r="1.5" fill="${c[3]}"/>
+  <circle cx="15" cy="-53" r="1.3" fill="${c[3]}"/>
+  <path d="M12 -38 L18 -32" stroke="${c[0]}" stroke-width="3" stroke-linecap="round"/>
+  ${hat ? `<path fill="#c8102e" d="M6 -56 C5 -66 14 -72 22 -68 L26 -62 C20 -64 15 -62 13 -57 Z"/>
+  <rect x="4" y="-59" width="14" height="4.5" rx="2.2" fill="#fff" transform="rotate(-12 11 -57)"/>
+  <circle cx="26.5" cy="-62" r="2.7" fill="#fff"/>` : ''}
+</g>`;
+
+const santa = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})">
+  <ellipse cx="-5" cy="0" rx="6" ry="1.8" fill="#1e88e5"/><ellipse cx="6" cy="0" rx="6" ry="1.8" fill="#1e88e5"/>
+  <rect x="-8" y="-18" width="5" height="18" rx="2" fill="#f1c7a0"/><rect x="3" y="-18" width="5" height="18" rx="2" fill="#f1c7a0"/>
+  <path d="M-11 -30 H11 L12 -15 H1 L0 -20 L-1 -15 H-12 Z" fill="#1b7a4f"/>
+  <path d="M-11 -24 H11 M-11.5 -20 H-2 M2 -20 H11.5" stroke="#d4a537" stroke-width="1.6"/>
+  <rect x="-13" y="-52" width="26" height="25" rx="11" fill="#c8102e"/>
+  <rect x="-1.5" y="-51" width="3" height="22" fill="#fff"/>
+  <rect x="-13" y="-34" width="26" height="4" fill="#1d1d1d"/><rect x="-3" y="-35" width="6" height="6" rx="1" fill="#d4a537"/>
+  <g class="wave-arm"><path d="M-11 -46 L-22 -60" stroke="#f1c7a0" stroke-width="5" stroke-linecap="round"/><circle cx="-23" cy="-62" r="3.5" fill="#f1c7a0"/></g>
+  <path d="M11 -45 L19 -36" stroke="#f1c7a0" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="0" cy="-60" r="9" fill="#f1c7a0"/>
+  <path d="M-9 -61 C-10 -46 -4 -42 0 -41 C4 -42 10 -46 9 -61 C6 -55 3 -55 0 -55 C-3 -55 -6 -55 -9 -61Z" fill="#fff"/>
+  <ellipse cx="-3" cy="-56" rx="3.5" ry="1.8" fill="#fff"/><ellipse cx="3" cy="-56" rx="3.5" ry="1.8" fill="#fff"/>
+  <rect x="-8" y="-63" width="7" height="4" rx="1.5" fill="#1d1d1d"/><rect x="1" y="-63" width="7" height="4" rx="1.5" fill="#1d1d1d"/><path d="M-1 -62 H1" stroke="#1d1d1d" stroke-width="1"/>
+  <path d="M-9 -67 C-6 -78 6 -82 14 -76 L16 -68 C11 -73 4 -72 1 -66 Z" fill="#c8102e"/>
+  <rect x="-10" y="-70" width="20" height="5" rx="2.5" fill="#fff"/><circle cx="16" cy="-68" r="3" fill="#fff"/>
+</g>`;
+
+const board = (x, y, s) => `<g transform="translate(${x} ${y}) rotate(8) scale(${s})">
+  <ellipse cx="0" cy="-32" rx="8" ry="33" fill="#ffd54a" stroke="#e0a800" stroke-width="1"/>
+  <path d="M0 -64 V0" stroke="#c8102e" stroke-width="3"/>
+</g>`;
+
+const palm = (x, y, s, flip) => `<g transform="translate(${x} ${y}) scale(${flip ? -s : s} ${s})">
+  <path d="M-4 0 C-2 -30 2 -60 10 -86 L15 -85 C8 -60 5 -30 5 0 Z" fill="#8d5a2b"/>
+  <path d="M-3 -20 H5 M-2 -40 H6 M0 -60 H8" stroke="#6d4320" stroke-width="1.5"/>
+  <g fill="#1f8a4c">
+    <path d="M12 -86 C0 -98 -20 -96 -30 -80 C-16 -88 -2 -88 12 -86Z"/>
+    <path d="M12 -86 C24 -100 44 -98 52 -82 C38 -90 26 -90 12 -86Z"/>
+    <path d="M12 -86 C4 -84 -12 -72 -14 -58 C-6 -70 2 -78 12 -86Z"/>
+    <path d="M12 -86 C22 -82 36 -70 38 -56 C30 -68 22 -78 12 -86Z"/>
+    <path d="M12 -86 C8 -100 14 -108 24 -110 C18 -102 14 -94 12 -86Z"/>
+  </g>
+  <circle cx="-20" cy="-82" r="3" fill="#c8102e"/><circle cx="-10" cy="-66" r="3" fill="#d4a537"/>
+  <circle cx="40" cy="-86" r="3" fill="#d4a537"/><circle cx="32" cy="-64" r="3" fill="#c8102e"/>
+  <circle cx="2" cy="-90" r="2.5" fill="#fff"/><circle cx="26" cy="-94" r="2.5" fill="#c8102e"/>
+  <path d="M-2 -30 Q4 -26 6 -34 Q0 -40 -1 -46 Q6 -44 8 -52" fill="none" stroke="#d4a537" stroke-width="1.5" stroke-dasharray="1 3" stroke-linecap="round"/>
+</g>`;
+
+const umbrella = (x, y, s) => {
+  const xs = [-30, -17, -4, 9, 22, 35];
+  let w = '';
+  for (let i = 0; i < 5; i++) {
+    const a = xs[i], b = xs[i + 1];
+    w += `<path d="M2 -66 L${a} -44 Q${(a + b) / 2} -49 ${b} -44 Z" fill="${i % 2 ? '#fff' : '#c8102e'}"/>`;
+  }
+  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 L2.5 -66" stroke="#6d4320" stroke-width="2.5"/>${w}<circle cx="2" cy="-67" r="2" fill="#d4a537"/></g>`;
+};
+
+const esky = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})">
+  <rect x="-16" y="-20" width="32" height="20" rx="3" fill="#1e88e5"/>
+  <rect x="-17" y="-25" width="34" height="7" rx="2.5" fill="#fff"/>
+  <path d="M-8 -25 V-29 H8 V-25" fill="none" stroke="#fff" stroke-width="2.5"/>
+  <path d="M-16 -12 Q-8 -8 0 -12 T16 -12" fill="none" stroke="#d4a537" stroke-width="2" stroke-dasharray="2 2"/>
+</g>`;
+
+const castle = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})">
+  <path d="M-20 0 V-14 H-14 V-18 H-10 V-14 H-6 V-26 H-2 V-30 H2 V-26 H6 V-14 H10 V-18 H14 V-14 H20 V0 Z" fill="#e6c07e"/>
+  <path d="M0 -30 V-40" stroke="#6d4320" stroke-width="1.2"/>
+  <path d="M0 -50 L-5 -38 H5 Z" fill="#1f8a4c"/><path d="M0 -46 L-6 -34 H6 Z" fill="#1f8a4c"/>
+  <circle cx="0" cy="-50" r="1.8" fill="#ffd54a"/><circle cx="-2" cy="-38" r="1" fill="#c8102e"/><circle cx="3" cy="-36" r="1" fill="#c8102e"/>
+</g>`;
+
+const wavePath = (y, start) => {
+  let d = `M${start} ${y} q12 -5 24 0`;
+  for (let i = 0; i < 40; i++) d += ' t24 0';
+  return d;
+};
+
+window.SCENE = (p = 's') => `<svg class="scene-svg" viewBox="0 0 800 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="${p}sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1aa3e0"/><stop offset="1" stop-color="#a8e6f7"/></linearGradient>
+    <linearGradient id="${p}sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a8fc4"/><stop offset="1" stop-color="#27c1d9"/></linearGradient>
+  </defs>
+  <rect width="800" height="170" fill="url(#${p}sky)"/>
+  <g transform="translate(445 50)"><g class="rays" stroke="#ffd54a" stroke-width="3" stroke-linecap="round">
+    ${Array.from({ length: 12 }, (_, i) => `<path d="M0 -24 V-31" transform="rotate(${i * 30})"/>`).join('')}
+  </g><circle r="18" fill="#ffd54a"/><circle r="13" fill="#ffe27a"/></g>
+  <path d="M90 40 q8 -10 18 -4 q8 -8 16 0 q10 0 8 8 h-44 q-6 -2 2 -4Z" fill="#fff" opacity=".85"/>
+  <path d="M640 30 q8 -10 18 -4 q8 -8 16 0 q10 0 8 8 h-44 q-6 -2 2 -4Z" fill="#fff" opacity=".85"/>
+  <rect y="100" width="800" height="40" fill="url(#${p}sea)"/>
+  <g fill="none" stroke="#e9fbff" stroke-width="2" stroke-linecap="round" opacity=".8">
+    <path class="wave1" d="${wavePath(110, -48)}"/>
+    <path class="wave2" d="${wavePath(124, -36)}"/>
+  </g>
+  <path d="M0 138 Q50 130 100 136 T200 135 T300 137 T400 134 T500 136 T600 135 T700 137 T800 134 V170 H0Z" fill="#f2d49b"/>
+  <path class="foam" d="M0 141 Q50 134 100 139 T200 138 T300 140 T400 137 T500 139 T600 138 T700 140 T800 137" fill="none" stroke="#fff" stroke-width="3" opacity=".75"/>
+  ${palm(130, 162, 0.9, true)}
+  ${esky(185, 162, 0.9)}
+  ${castle(640, 162, 1)}
+  ${palm(560, 162, 0.95)}
+  ${umbrella(508, 162, 0.9)}
+  ${board(452, 162, 0.95)}
+  ${santa(418, 162, 0.95)}
+  <g class="hop">${roo(345, 162, 0.62)}</g>
+  ${roo(285, 162, 1)}
+  ${roo(720, 162, 0.85, true)}
+  <g fill="#e2bd7c"><circle cx="240" cy="157" r="1.5"/><circle cx="380" cy="166" r="1.5"/><circle cx="480" cy="164" r="1.5"/><circle cx="600" cy="160" r="1.5"/></g>
+</svg>`;
+
+// ---- 10 Christmas card designs (art area viewBox 300x220) ----
+const star = (x, y, r, fill) => {
+  let d = '';
+  for (let i = 0; i < 10; i++) {
+    const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? r * 0.45 : r;
+    d += (i ? 'L' : 'M') + (x + rr * Math.cos(a)).toFixed(1) + ' ' + (y + rr * Math.sin(a)).toFixed(1);
+  }
+  return `<path d="${d}Z" fill="${fill}"/>`;
+};
+const holly = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})">
+  <path d="M0 0 C-6 -6 -16 -4 -22 -10 C-20 -4 -24 0 -20 4 C-14 2 -8 6 0 0Z" fill="#1f8a4c"/>
+  <path d="M0 0 C6 -6 16 -4 22 -10 C20 -4 24 0 20 4 C14 2 8 6 0 0Z" fill="#17703d"/>
+  <circle cx="-3" cy="-3" r="3.5" fill="#c8102e"/><circle cx="3" cy="-4" r="3.5" fill="#c8102e"/><circle cx="0" cy="1" r="3.5" fill="#a50d25"/>
+</g>`;
+const dots = (n, col, seed = 1) => {
+  let out = '', v = seed;
+  const r = () => ((v = (v * 9301 + 49297) % 233280) / 233280);
+  for (let i = 0; i < n; i++) out += `<circle cx="${(r() * 300).toFixed(0)}" cy="${(r() * 220).toFixed(0)}" r="${(0.6 + r() * 1.6).toFixed(1)}" fill="${col}" opacity="${(0.4 + r() * 0.6).toFixed(2)}"/>`;
+  return out;
+};
+
+window.CARDS = [
+  { name: 'Santa surfs', panel: '#c8102e', ink: '#fff', label: '#ffd54a', art: () => `
+    <defs><linearGradient id="c1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1aa3e0"/><stop offset="1" stop-color="#a8e6f7"/></linearGradient></defs>
+    <rect width="300" height="220" fill="url(#c1)"/>
+    <g transform="translate(240 50)">${Array.from({ length: 12 }, (_, i) => `<path d="M0 -26 V-34" stroke="#ffd54a" stroke-width="3" stroke-linecap="round" transform="rotate(${i * 30})"/>`).join('')}<circle r="20" fill="#ffd54a"/></g>
+    <rect y="130" width="300" height="40" fill="#13a6cf"/>
+    <path d="M-10 140 q10 -5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" stroke="#e9fbff" stroke-width="2" fill="none"/>
+    <path d="M0 165 Q75 155 150 162 T300 160 V220 H0Z" fill="#f2d49b"/>
+    ${santa(130, 205, 1.6)}${board(185, 205, 1.5)}` },
+
+  { name: 'Roo and joey', panel: '#165a43', ink: '#fff', label: '#ecd08a', art: () => `
+    <defs><linearGradient id="c2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a3d"/><stop offset=".6" stop-color="#ffc46b"/><stop offset="1" stop-color="#ffe3a3"/></linearGradient></defs>
+    <rect width="300" height="220" fill="url(#c2)"/>
+    <circle cx="150" cy="150" r="60" fill="#ffd86b" opacity=".8"/>
+    <path d="M0 170 Q80 150 160 165 T300 160 V220 H0Z" fill="#c9732f"/>
+    <path d="M0 190 Q90 178 180 188 T300 185 V220 H0Z" fill="#a85a22"/>
+    ${roo(130, 196, 2.1)}${roo(205, 196, 1.2)}
+    <g fill="#5c7a2a"><path d="M30 175 l-8 -22 l6 4 l2 -14 l4 12 l6 -6 l-2 22z"/><path d="M265 172 l-6 -18 l6 3 l2 -12 l4 10 l5 -4 l-3 20z"/></g>` },
+
+  { name: 'Christmas tree', panel: '#0f3d2e', ink: '#fff', label: '#ecd08a', art: () => `
+    <rect width="300" height="220" fill="#0a2a20"/>${dots(40, '#fff', 3)}
+    <path d="M150 30 L95 100 H120 L80 150 H110 L70 195 H230 L190 150 H220 L180 100 H205 Z" fill="#1f8a4c"/>
+    <path d="M150 30 L95 100 H120 L80 150 H110 L70 195 H150 Z" fill="#17703d"/>
+    <rect x="140" y="195" width="20" height="18" fill="#8d5a2b"/>
+    ${star(150, 32, 16, '#ffd54a')}
+    <path d="M110 120 Q150 135 190 115 M100 170 Q150 185 200 165" stroke="#d4a537" stroke-width="2.5" fill="none" stroke-dasharray="1 5" stroke-linecap="round"/>
+    ${[[125, 95, '#c8102e'], [172, 88, '#d4a537'], [110, 140, '#d4a537'], [150, 128, '#fff'], [195, 142, '#c8102e'], [95, 185, '#c8102e'], [150, 175, '#d4a537'], [205, 186, '#fff'], [170, 160, '#c8102e']].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="6" fill="${c}"/>`).join('')}` },
+
+  { name: 'Southern Cross', panel: '#14213d', ink: '#fff', label: '#ffd54a', art: () => `
+    <defs><linearGradient id="c4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1633"/><stop offset="1" stop-color="#26407a"/></linearGradient></defs>
+    <rect width="300" height="220" fill="url(#c4)"/>${dots(60, '#fff', 7)}
+    ${star(200, 40, 9, '#fff')}${star(240, 75, 8, '#fff')}${star(200, 115, 10, '#fff')}${star(170, 80, 7, '#fff')}${star(215, 88, 4, '#fff')}
+    ${star(70, 50, 18, '#ffd54a')}
+    <path d="M0 185 Q150 170 300 185 V220 H0Z" fill="#1a2b52"/>
+    ${palm(60, 205, 1.3)}` },
+
+  { name: 'Present pile', panel: '#d4a537', ink: '#3b2600', label: '#a50d25', art: () => `
+    <rect width="300" height="220" fill="#c8102e"/>
+    ${dots(30, '#fff', 11)}
+    <rect x="40" y="120" width="90" height="80" rx="6" fill="#1f8a4c"/><rect x="78" y="120" width="14" height="80" fill="#ffd54a"/><rect x="40" y="152" width="90" height="14" fill="#ffd54a"/>
+    <rect x="150" y="100" width="110" height="100" rx="6" fill="#fff"/><rect x="197" y="100" width="16" height="100" fill="#c8102e"/><rect x="150" y="142" width="110" height="16" fill="#c8102e"/>
+    <rect x="95" y="60" width="75" height="62" rx="6" fill="#1aa3e0"/><rect x="126" y="60" width="13" height="62" fill="#fff"/><rect x="95" y="85" width="75" height="12" fill="#fff"/>
+    <path d="M132 60 C116 40 100 50 112 60 Z M132 60 C148 40 164 50 152 60 Z" fill="#fff"/>
+    <path d="M205 100 C185 76 165 88 182 100 Z M205 100 C225 76 245 88 228 100 Z" fill="#ffd54a"/>
+    <rect x="0" y="200" width="300" height="20" fill="#a50d25"/>` },
+
+  { name: 'Koala', panel: '#1f8a4c', ink: '#fff', label: '#ffe27a', art: () => `
+    <rect width="300" height="220" fill="#cfeedd"/>${dots(25, '#fff', 5)}
+    <path d="M-10 175 C80 160 200 185 310 150" stroke="#8d6b4a" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <g fill="#6aa57a"><ellipse cx="40" cy="150" rx="8" ry="22" transform="rotate(40 40 150)"/><ellipse cx="260" cy="140" rx="8" ry="22" transform="rotate(-30 260 140)"/><ellipse cx="230" cy="185" rx="7" ry="20" transform="rotate(60 230 185)"/></g>
+    <g transform="translate(150 120)">
+      <ellipse cx="0" cy="45" rx="42" ry="38" fill="#9aa1a8"/>
+      <ellipse cx="0" cy="52" rx="24" ry="24" fill="#dfe3e6"/>
+      <circle cx="-44" cy="-16" r="24" fill="#9aa1a8"/><circle cx="44" cy="-16" r="24" fill="#9aa1a8"/>
+      <circle cx="-44" cy="-16" r="14" fill="#f1f1f1"/><circle cx="44" cy="-16" r="14" fill="#f1f1f1"/>
+      <ellipse cx="0" cy="0" rx="40" ry="34" fill="#a7aeb5"/>
+      <ellipse cx="0" cy="8" rx="11" ry="14" fill="#2b2b2b"/>
+      <circle cx="-18" cy="-6" r="4.5" fill="#2b2b2b"/><circle cx="18" cy="-6" r="4.5" fill="#2b2b2b"/>
+      <circle cx="-16" cy="-8" r="1.5" fill="#fff"/><circle cx="20" cy="-8" r="1.5" fill="#fff"/>
+      <path d="M-34 -24 C-28 -56 20 -66 40 -48 L48 -34 C30 -42 0 -40 -10 -26 Z" fill="#c8102e"/>
+      <rect x="-38" y="-32" width="50" height="11" rx="5.5" fill="#fff" transform="rotate(-10 -13 -26)"/>
+      <circle cx="50" cy="-34" r="7" fill="#fff"/>
+      <ellipse cx="-30" cy="58" rx="10" ry="7" fill="#868d94"/><ellipse cx="30" cy="58" rx="10" ry="7" fill="#868d94"/>
+    </g>` },
+
+  { name: 'Pavlova', panel: '#fbe5e8', ink: '#a50d25', label: '#1f8a4c', art: () => `
+    <rect width="300" height="220" fill="#ffd6dc"/>
+    ${Array.from({ length: 8 }, (_, i) => `<rect x="${i * 40 - 10}" y="0" width="20" height="220" fill="#fff" opacity=".35"/>`).join('')}
+    <ellipse cx="150" cy="188" rx="110" ry="16" fill="#fff"/><ellipse cx="150" cy="188" rx="96" ry="10" fill="#e9eef2"/>
+    <path d="M70 185 C66 150 75 125 90 118 C120 108 180 108 210 118 C225 125 234 150 230 185 Z" fill="#fff6e6"/>
+    <path d="M90 185 C88 160 90 140 94 128 M120 186 V122 M150 186 V118 M180 186 V122 M210 185 C212 160 210 140 206 128" stroke="#f0dfc0" stroke-width="3"/>
+    <path d="M78 122 C90 96 120 92 150 94 C180 92 210 96 222 122 C200 112 100 112 78 122Z" fill="#fffdf8"/>
+    <ellipse cx="150" cy="112" rx="70" ry="14" fill="#fffdf8"/>
+    ${[[110, 102], [140, 96], [176, 100], [198, 108], [128, 110]].map(([x, y]) => `<path d="M${x} ${y + 9} C${x - 10} ${y} ${x - 6} ${y - 9} ${x} ${y - 9} C${x + 6} ${y - 9} ${x + 10} ${y} ${x} ${y + 9}Z" fill="#e0233e"/><path d="M${x - 4} ${y - 9} l4 -4 l4 4" stroke="#1f8a4c" stroke-width="2.5" fill="none"/>`).join('')}
+    ${[[158, 104], [120, 98], [188, 96]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="#7cb342"/><circle cx="${x}" cy="${y}" r="6" fill="#c5e1a5"/><circle cx="${x}" cy="${y}" r="1.6" fill="#33691e"/>`).join('')}
+    ${[[95, 108], [205, 112], [168, 92]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#5e35b1"/>`).join('')}` },
+
+  { name: 'Bells and holly', panel: '#a50d25', ink: '#fff', label: '#ecd08a', art: () => `
+    <rect width="300" height="220" fill="#f6e7c1"/>
+    ${Array.from({ length: 12 }, (_, i) => `<path d="M${i * 30} 0 L${i * 30 + 15} 220" stroke="#efd9a0" stroke-width="6"/>`).join('')}
+    <path d="M150 30 V60 M110 40 Q150 70 190 40" stroke="#c8102e" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <g transform="translate(120 120) rotate(-15)"><path d="M-30 40 C-30 0 -24 -40 0 -40 C24 -40 30 0 30 40 Z" fill="#d4a537"/><path d="M-38 40 H38 Q38 50 30 50 H-30 Q-38 50 -38 40Z" fill="#b88a22"/><circle cy="56" r="8" fill="#8a6614"/><path d="M-16 -20 C-14 -30 -6 -34 0 -34" stroke="#ffe9a8" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+    <g transform="translate(185 125) rotate(15)"><path d="M-30 40 C-30 0 -24 -40 0 -40 C24 -40 30 0 30 40 Z" fill="#e3b545"/><path d="M-38 40 H38 Q38 50 30 50 H-30 Q-38 50 -38 40Z" fill="#c4952a"/><circle cy="56" r="8" fill="#8a6614"/><path d="M-16 -20 C-14 -30 -6 -34 0 -34" stroke="#fff1c4" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+    ${holly(150, 72, 1.6)}
+    <path d="M150 72 C130 90 110 92 100 80 M150 72 C170 90 190 92 200 80" stroke="#c8102e" stroke-width="4" fill="none" stroke-linecap="round"/>` },
+
+  { name: 'Sandman', panel: '#1aa3e0', ink: '#fff', label: '#ffe27a', art: () => `
+    <rect width="300" height="220" fill="#bfeefc"/>
+    <rect y="118" width="300" height="30" fill="#27c1d9"/>
+    <path d="M0 140 Q75 130 150 138 T300 134 V220 H0Z" fill="#f2d49b"/>
+    <g fill="#e6c07e">
+      <ellipse cx="150" cy="180" rx="48" ry="34"/><circle cx="150" cy="128" r="32"/><circle cx="150" cy="82" r="24"/>
+    </g>
+    <g fill="#c9a061"><circle cx="150" cy="118" r="3"/><circle cx="150" cy="132" r="3"/><circle cx="150" cy="168" r="3"/><circle cx="150" cy="184" r="3"/></g>
+    <rect x="132" y="74" width="16" height="9" rx="3" fill="#1d1d1d"/><rect x="152" y="74" width="16" height="9" rx="3" fill="#1d1d1d"/><path d="M148 77 H152" stroke="#1d1d1d" stroke-width="2"/>
+    <path d="M150 85 L166 90 L150 92Z" fill="#ff8a3d"/>
+    <path d="M140 97 Q150 103 160 97" stroke="#8d6b4a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M126 66 C126 40 160 30 180 42 L186 56 C170 50 150 52 146 62 Z" fill="#c8102e"/>
+    <rect x="122" y="60" width="54" height="10" rx="5" fill="#fff"/><circle cx="188" cy="56" r="6" fill="#fff"/>
+    <path d="M118 120 L90 100 M182 120 L212 104" stroke="#8d5a2b" stroke-width="4" stroke-linecap="round"/>
+    <path d="M30 175 l14 -16 l14 16z M240 185 l12 -14 l12 14z" fill="#ffb4c0"/>
+    ${umbrella(258, 200, 0.9)}` },
+
+  { name: 'Six white boomers', panel: '#0b1633', ink: '#fff', label: '#ffd54a', art: () => `
+    <defs><linearGradient id="c10" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1633"/><stop offset="1" stop-color="#3a3f8f"/></linearGradient></defs>
+    <rect width="300" height="220" fill="url(#c10)"/>${dots(55, '#fff', 13)}
+    <circle cx="210" cy="70" r="46" fill="#fff6d1"/><circle cx="225" cy="60" r="8" fill="#f0e4b0"/><circle cx="198" cy="88" r="6" fill="#f0e4b0"/>
+    <g transform="rotate(-10 150 140)">
+      <path d="M40 150 L70 140 L100 132 L130 126 L160 122 L190 120" stroke="#ecd08a" stroke-width="1.2" fill="none"/>
+      ${[0, 1, 2, 3, 4, 5].map((i) => roo(70 + i * 24 + (i % 2) * 2, 148 - i * 5, 0.42, false, false, ['#ffffff', '#e4e7ef', '#f3f4f8', '#333'])).join('')}
+      <g transform="translate(14 160)"><path d="M0 0 H34 Q44 0 44 -12 L40 -22 H8 Q0 -22 0 -12Z" fill="#c8102e"/><path d="M-4 6 H44 Q52 6 52 0" stroke="#d4a537" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="20" cy="-30" r="7" fill="#f1c7a0"/><path d="M13 -33 C14 -42 26 -42 28 -34Z" fill="#c8102e"/><path d="M13 -28 Q20 -18 27 -28Z" fill="#fff"/></g>
+    </g>` },
+];
+
+document.getElementById('sceneTop').innerHTML = SCENE('t');
+document.getElementById('sceneGate').innerHTML = SCENE('g');
+// Custom theme images uploaded by an admin replace the drawn art.
+window.ART = { header: null, inside: null, cards: [] };
+window.loadArt = () => fetch('/art/manifest.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((m) => {
+  if (!m) return;
+  window.ART = { header: m.header || null, inside: m.inside || null, cards: m.cards || [] };
+  for (const [id, p] of [['sceneTop', 't'], ['sceneGate', 'g']])
+    document.getElementById(id).innerHTML = ART.header ? `<img class="scene-img" src="/art/${ART.header}" alt="">` : SCENE(p);
+}).catch(() => {});
+loadArt();
+</script>
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  const state = { me: null, build: '', presents: [], sort: 'number', q: '', filter: null, view: 'presents', peopleMode: 'recipient' };
+
+  // ---------- api ----------
+  async function api(path, opts = {}) {
+    const res = await fetch(path, {
+      method: opts.method || 'GET',
+      headers: { 'content-type': 'application/json', 'x-requested-with': 'gift-list' },
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+      credentials: 'same-origin',
+    });
+    let data = {};
+    try { data = await res.json(); } catch {}
+    if (res.status === 401) { showGate(); throw Object.assign(new Error('signed out'), { status: 401, data }); }
+    if (!res.ok) throw Object.assign(new Error(data.error || 'Something went wrong'), { status: res.status, data });
+    return data;
+  }
+
+  // ---------- formatting ----------
+  const fmtDate = (iso) => {
+    if (!iso) return '';
+    const d = new Date(iso);
+    const today = new Date();
+    const sameDay = d.toDateString() === today.toDateString();
+    const time = d.toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' });
+    if (sameDay) return 'today ' + time;
+    const y = new Date(today); y.setDate(today.getDate() - 1);
+    if (d.toDateString() === y.toDateString()) return 'yesterday ' + time;
+    return d.toLocaleDateString('en-AU', { day: 'numeric', month: 'short' }) + ' ' + time;
+  };
+  const initials = (n) => String(n).trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+
+  function toast(msg) {
+    const t = $('#toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600);
+  }
+
+  // ---------- gate / boot ----------
+  function showGate(invalid) {
+    $('#app').classList.add('hidden');
+    $('#gate').classList.remove('hidden');
+    if (invalid) $('#gateMsg').textContent = 'Sorry, that link no longer works. It may have been replaced with a new one. Ask for a fresh link.';
+  }
+
+  async function boot() {
+    const params = new URLSearchParams(location.search);
+    if (params.get('link') === 'invalid') { history.replaceState(null, '', '/'); showGate(true); return; }
+    try {
+      const { user, build } = await api('/api/me');
+      state.build = build || '';
+      state.me = user;
+    } catch (e) { if (e.status !== 401) showGate(); return; }
+    $('#gate').classList.add('hidden');
+    $('#app').classList.remove('hidden');
+    $('#meName').textContent = state.me.name;
+    if (state.me.is_child) {
+      document.body.classList.add('child');
+      $('#childNote').classList.remove('hidden');
+      $('#stForLbl').textContent = 'added by you';
+      $('#notOpenedChip').classList.add('hidden');
+    }
+    countdown();
+    await loadPresents();
+    setInterval(() => { if (!document.hidden && !sheetOpen()) loadPresents(true); }, 20000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) loadPresents(true); });
+  }
+
+  function countdown() {
+    const now = new Date();
+    let xmas = new Date(now.getFullYear(), 11, 25);
+    if (now > new Date(now.getFullYear(), 11, 26)) xmas = new Date(now.getFullYear() + 1, 11, 25);
+    const days = Math.ceil((xmas - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+    $('#stDays').textContent = days <= 0 ? '🎅' : days;
+    $('#stDaysLbl').textContent = days <= 0 ? 'Merry Christmas!' : days === 1 ? 'sleep to Christmas' : 'sleeps to Christmas';
+  }
+
+  // ---------- data ----------
+  async function loadPresents(quiet) {
+    try {
+      const [{ presents, total }, { names }] = await Promise.all([api('/api/presents'), api('/api/names')]);
+      state.presents = presents; state.total = total; state.allNames = names;
+      renderAll();
+    } catch (e) { if (!quiet && e.status !== 401) toast(e.message); }
+  }
+
+  function names() {
+    const set = new Map();
+    for (const n of state.allNames || []) set.set(n.toLowerCase(), n);
+    for (const p of state.presents) for (const n of [p.recipient, p.giver]) set.set(n.toLowerCase(), n);
+    return [...set.values()].sort((a, b) => a.localeCompare(b));
+  }
+
+  function renderAll() {
+    $('#stTotal').textContent = state.total ?? state.presents.length;
+    $('#stFor').textContent = state.me.is_child ? state.presents.length : new Set(state.presents.map((p) => p.recipient.toLowerCase())).size;
+    $('#names').innerHTML = names().map((n) => `<option value="${esc(n)}">`).join('');
+    renderList();
+    if (state.view === 'people') renderPeople();
+    if (state.view === 'open') renderOpenStats();
+  }
+
+  // ---------- presents list ----------
+  function cardHtml(p, opts = {}) {
+    const updated = p.version > 1 && p.updated_at !== p.created_at
+      ? ` · updated by <b>${esc(p.updated_by_name || '?')}</b> ${fmtDate(p.updated_at)}` : '';
+    const opened = p.opened_at ? ` · <span class="pill">✓ Opened</span> by <b>${esc(p.opened_by_name || '?')}</b> ${fmtDate(p.opened_at)}` : '';
+    return `<button class="card ${p.deleted ? 'removed' : ''} ${p.opened_at ? 'opened' : ''}" data-id="${p.id}" ${opts.restore ? 'data-restore="1"' : ''}>
+      <div class="tag"><span>${p.number}</span></div>
+      <div class="body">
+        <div class="line1">
+          <div><span class="lbl">For</span><b>${esc(p.recipient)}</b></div>
+          <div><span class="lbl">From</span><b>${esc(p.giver)}</b></div>
+        </div>
+        ${p.message ? `<div class="msg">${esc(p.message)}</div>` : ''}
+        <div class="meta">Added by <b>${esc(p.created_by_name || '?')}</b> ${fmtDate(p.created_at)}${updated}${opened}</div>
+      </div>
+    </button>`;
+  }
+
+  function filtered() {
+    const q = state.q.trim().toLowerCase();
+    let list = state.presents.slice();
+    if (state.filter) list = list.filter((p) => p[state.filter.field].toLowerCase() === state.filter.value.toLowerCase());
+    if (state.notOpened) list = list.filter((p) => !p.opened_at);
+    if (q) {
+      list = list.filter((p) =>
+        String(p.number) === q.replace('#', '') ||
+        p.recipient.toLowerCase().includes(q) || p.giver.toLowerCase().includes(q) || p.message.toLowerCase().includes(q));
+    }
+    const by = state.sort;
+    list.sort((a, b) =>
+      by === 'recent' ? b.updated_at.localeCompare(a.updated_at)
+      : by === 'number' ? a.number - b.number
+      : a[by].localeCompare(b[by]) || a.number - b.number);
+    return list;
+  }
+
+  function renderList() {
+    const af = $('#activeFilter');
+    if (state.filter) {
+      af.classList.remove('hidden');
+      af.innerHTML = `<button class="chip on" id="clearFilter">${state.filter.field === 'recipient' ? 'For' : 'From'}: ${esc(state.filter.value)} ✕</button>`;
+      $('#clearFilter').onclick = () => { state.filter = null; renderList(); };
+    } else af.classList.add('hidden');
+
+    const list = filtered();
+    if (!state.presents.length) {
+      $('#list').innerHTML = state.me.is_child
+        ? `<div class="empty"><div class="big">🦘</div><p><b>You haven't added any presents yet.</b><br>Tap the red + button to add one. The site gives it a number to write on the present.</p></div>`
+        : `<div class="empty"><div class="big">🎁</div><p><b>No presents yet.</b><br>Tap the red + button to add the first one. The site gives it a number to write on the present.</p></div>`;
+      return;
+    }
+    $('#list').innerHTML = list.length ? list.map((p) => cardHtml(p)).join('')
+      : `<div class="empty"><div class="big">🔍</div><p>Nothing matches your search.</p></div>`;
+  }
+
+  $('#list').addEventListener('click', (e) => {
+    const c = e.target.closest('.card'); if (!c) return;
+    const p = state.presents.find((x) => x.id === Number(c.dataset.id));
+    if (p) openEdit(p);
+  });
+  $('#notOpenedChip').addEventListener('click', (e) => {
+    state.notOpened = !state.notOpened; e.currentTarget.classList.toggle('on', state.notOpened); renderList();
+  });
+  $('#q').addEventListener('input', (e) => { state.q = e.target.value; renderList(); });
+  $('#sortChips').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-sort]'); if (!b) return;
+    state.sort = b.dataset.sort;
+    $$('#sortChips .chip').forEach((x) => x.classList.toggle('on', x === b));
+    renderList();
+  });
+
+  // ---------- people ----------
+  function renderPeople() {
+    const mode = state.peopleMode;
+    const groups = new Map();
+    for (const p of state.presents) {
+      const k = p[mode];
+      if (!groups.has(k.toLowerCase())) groups.set(k.toLowerCase(), { name: k, items: [] });
+      groups.get(k.toLowerCase()).items.push(p);
+    }
+    const arr = [...groups.values()].sort((a, b) => a.name.localeCompare(b.name));
+    if (!arr.length) { $('#people').innerHTML = `<div class="empty"><div class="big">🦘</div><p>No presents yet.</p></div>`; return; }
+    const other = mode === 'recipient' ? 'giver' : 'recipient';
+    $('#people').innerHTML = arr.map((g) => `
+      <div class="group">
+        <h3><span class="avatar" style="width:32px;height:32px;font-size:13px">${esc(initials(g.name))}</span>${esc(g.name)}
+          <span class="count">${g.items.length}</span></h3>
+        <div class="nums">${g.items.sort((a, b) => a.number - b.number).map((p) =>
+          `<button class="num ${p.opened_at ? 'opened' : ''}" data-id="${p.id}">${p.opened_at ? '✓ ' : ''}#${p.number}<small>${mode === 'recipient' ? 'from' : 'for'} ${esc(p[other])}</small></button>`).join('')}</div>
+        <div style="margin-top:10px"><button class="btn ghost small" data-show="${esc(g.name)}">Show in list</button></div>
+      </div>`).join('');
+  }
+  $('#people').addEventListener('click', (e) => {
+    const n = e.target.closest('.num');
+    if (n) { const p = state.presents.find((x) => x.id === Number(n.dataset.id)); if (p) openEdit(p); return; }
+    const s = e.target.closest('[data-show]');
+    if (s) { state.filter = { field: state.peopleMode, value: s.dataset.show }; switchView('presents'); renderList(); }
+  });
+  $('#peopleSeg').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-mode]'); if (!b) return;
+    state.peopleMode = b.dataset.mode;
+    $$('#peopleSeg button').forEach((x) => x.classList.toggle('on', x === b));
+    renderPeople();
+  });
+
+  // ---------- history ----------
+  const FIELD = { recipient: 'For', giver: 'From', message: 'Message' };
+  const ACTION = { created: 'Added', updated: 'Updated', removed: 'Removed', restored: 'Restored', opened: 'Opened', unopened: 'Undid opened on' };
+  function evHtml(h, withNumber = true) {
+    let changes = '';
+    if (h.changes) {
+      try {
+        const c = JSON.parse(h.changes);
+        changes = Object.entries(c).filter(([, [a, b]]) => a !== b).map(([k, [a, b]]) =>
+          h.action === 'created'
+            ? (b ? `<div>${FIELD[k]}: ${esc(b)}</div>` : '')
+            : `<div>${FIELD[k]}: <s>${esc(a || '(blank)')}</s> → ${esc(b || '(blank)')}</div>`).join('');
+      } catch {}
+    }
+    return `<div class="ev">
+      <div><span class="act ${h.action}">${ACTION[h.action] || h.action}</span>
+      ${withNumber ? `present <b>#${h.number}</b>` : ''} by <b>${esc(h.user_name)}</b></div>
+      <div class="when">${fmtDate(h.at)}</div>
+      ${changes ? `<div class="chg">${changes}</div>` : ''}
+    </div>`;
+  }
+  async function renderActivity() {
+    $('#feed').innerHTML = '<div class="empty">Loading…</div>';
+    try {
+      const { history } = await api('/api/history');
+      $('#feed').innerHTML = history.length ? history.map((h) => evHtml(h)).join('') : '<div class="empty"><p>No changes yet.</p></div>';
+    } catch (e) { $('#feed').innerHTML = `<div class="alert err">${esc(e.message)}</div>`; }
+  }
+
+  // ---------- admin ----------
+  async function renderAdmin() {
+    try {
+      const [{ users }, { presents }] = await Promise.all([api('/api/users'), api('/api/presents?deleted=1')]);
+      $('#users').innerHTML = users.map((u) => `
+        <div class="user ${u.active ? '' : 'off'}">
+          <div class="avatar">${esc(initials(u.name))}</div>
+          <div class="u-body">
+            <div class="u-name">${esc(u.name)}${u.is_admin ? '<span class="badge admin">ADMIN</span>' : ''}${u.is_child ? '<span class="badge child">CHILD</span>' : ''}${u.active ? '' : '<span class="badge off">OFF</span>'}</div>
+            <div class="u-meta">${u.last_seen_at ? 'Last used ' + fmtDate(u.last_seen_at) : 'Has not opened their link yet'} · added ${u.added_count}</div>
+          </div>
+          <button class="btn ghost small" data-user="${u.id}">Manage</button>
+        </div>`).join('');
+      $('#users').onclick = (e) => {
+        const b = e.target.closest('[data-user]'); if (!b) return;
+        openUser(users.find((u) => u.id === Number(b.dataset.user)));
+      };
+      const removed = presents.filter((p) => p.deleted);
+      $('#removed').innerHTML = removed.length ? removed.map((p) => cardHtml(p, { restore: true })).join('')
+        : '<div class="hint">No removed presents.</div>';
+      $('#removed').onclick = (e) => {
+        const c = e.target.closest('.card'); if (!c) return;
+        openRestore(removed.find((p) => p.id === Number(c.dataset.id)));
+      };
+    } catch (e) { $('#users').innerHTML = `<div class="alert err">${esc(e.message)}</div>`; }
+  }
+
+  // ---------- sheet ----------
+  const sheetOpen = () => $('#sheet').classList.contains('show');
+  function openSheet(html) {
+    $('#sheetBody').innerHTML = html;
+    $('#scrim').classList.remove('hidden');
+    requestAnimationFrame(() => { $('#scrim').classList.add('show'); $('#sheet').classList.add('show'); });
+  }
+  function closeSheet() {
+    $('#scrim').classList.remove('show'); $('#sheet').classList.remove('show');
+    setTimeout(() => $('#scrim').classList.add('hidden'), 220);
+  }
+  $('#scrim').addEventListener('click', closeSheet);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sheetOpen()) closeSheet(); });
+
+  function formHtml(p) {
+    return `
+      <div id="formAlert"></div>
+      <div class="field"><label for="fFor">Who is it for?</label>
+        <input id="fFor" list="names" autocomplete="off" autocapitalize="words" maxlength="60" value="${esc(p?.recipient)}" placeholder="e.g. Grandma"></div>
+      <div class="field"><label for="fFrom">Who is it from?</label>
+        <input id="fFrom" list="names" autocomplete="off" autocapitalize="words" maxlength="60" value="${esc(p?.giver)}" placeholder="e.g. Sam and Alex"></div>
+      <div class="field"><label for="fMsg">Card message <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+        <textarea id="fMsg" maxlength="500" placeholder="e.g. Merry Christmas! Love from us all">${esc(p?.message)}</textarea>
+        <div class="hint">Pick a name from the list as you type, so the same person is not entered two ways.</div></div>`;
+  }
+  const formVals = () => ({ recipient: $('#fFor').value.trim(), giver: $('#fFrom').value.trim(), message: $('#fMsg').value.trim() });
+  const alertBox = (html, kind = 'err') => { $('#formAlert').innerHTML = `<div class="alert ${kind}">${html}</div>`; };
+
+  function similarNameWarning(v) {
+    // Warn about names that look alike but are spelt differently (e.g. "Nan" and "Nana").
+    const all = names();
+    const out = [];
+    for (const field of ['recipient', 'giver']) {
+      const val = v[field].toLowerCase();
+      if (!val || all.some((n) => n.toLowerCase() === val)) continue;
+      const near = all.find((n) => { const l = n.toLowerCase(); return l.startsWith(val) || val.startsWith(l) || lev(l, val) <= 1; });
+      if (near) out.push(`"${esc(v[field])}" is new. Did you mean <b>${esc(near)}</b>?`);
+    }
+    return out;
+  }
+  function lev(a, b) {
+    if (Math.abs(a.length - b.length) > 1) return 2;
+    const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[a.length][b.length];
+  }
+
+  function openAdd() {
+    openSheet(`<h2>🎁 Add a present</h2>${formHtml()}
+      <div class="row"><button class="btn ghost" id="cancel">Cancel</button><button class="btn primary" id="save">Get a number</button></div>`);
+    $('#cancel').onclick = closeSheet;
+    let confirmedNames = false;
+    $('#save').onclick = async () => submitAdd(false);
+    setTimeout(() => $('#fFor').focus(), 260);
+
+    async function submitAdd(confirmDuplicate) {
+      const v = formVals();
+      if (!v.recipient || !v.giver) return alertBox('Please fill in who the present is for and who it is from.');
+      if (!confirmedNames) {
+        const warn = similarNameWarning(v);
+        if (warn.length) {
+          confirmedNames = true;
+          alertBox(warn.join('<br>') + '<br>Fix it above, or tap the button again to keep it as typed.', 'warn');
+          return;
+        }
+      }
+      const btn = $('#save'); btn.disabled = true;
+      try {
+        const { present } = await api('/api/presents', { method: 'POST', body: { ...v, confirmDuplicate } });
+        state.presents.push(present); state.total = (state.total ?? 0) + 1; renderAll();
+        showNumber(present);
+      } catch (e) {
+        btn.disabled = false;
+        if (e.status === 409 && e.data?.duplicates) {
+          const d = e.data.duplicates;
+          alertBox(`<b>This might be a double up.</b> ${d.length === 1 ? 'There is already a present' : `There are already ${d.length} presents`} for <b>${esc(d[0].recipient)}</b> from <b>${esc(d[0].giver)}</b>:
+            ${d.map((x) => `<div class="dup"><div class="tag"><span>${x.number}</span></div><div>${x.message ? '“' + esc(x.message) + '”' : '<i>No message</i>'}<br><span class="hint">Added by ${esc(x.created_by_name)} ${fmtDate(x.created_at)}</span></div></div>`).join('')}
+            <div class="row" style="margin-top:10px"><button class="btn ghost small" id="dupCancel">Don't add</button><button class="btn primary small" id="dupAdd">It's a different present</button></div>`, 'warn');
+          $('#dupCancel').onclick = closeSheet;
+          $('#dupAdd').onclick = () => submitAdd(true);
+        } else alertBox(esc(e.message));
+      }
+    }
+  }
+
+  function showNumber(p) {
+    $('#sheetBody').innerHTML = `<div class="success">
+      <h2 style="justify-content:center">Write this number on the present</h2>
+      <div class="tag"><span>${p.number}</span></div>
+      <p>For <b>${esc(p.recipient)}</b> from <b>${esc(p.giver)}</b></p>
+      <div class="row"><button class="btn ghost" id="done">Done</button><button class="btn primary" id="another">Add another</button></div>
+    </div>`;
+    $('#done').onclick = closeSheet;
+    $('#another').onclick = openAdd;
+  }
+
+  async function openEdit(p) {
+    openSheet(`<h2><span class="tag" style="width:44px;height:44px;font-size:18px;border-radius:12px"><span>${p.number}</span></span> Present #${p.number}</h2>
+      ${formHtml(p)}
+      <div class="row"><button class="btn ghost" id="cancel">Close</button><button class="btn primary" id="save">Save changes</button></div>
+      <div style="margin-top:10px"><button class="btn danger small" id="remove" style="width:100%">Remove this present</button></div>
+      <div class="hist"><h3>History</h3><div class="feed" id="phist"><div class="hint">Loading…</div></div></div>`);
+    $('#cancel').onclick = closeSheet;
+    $('#save').onclick = async () => {
+      const v = formVals();
+      if (!v.recipient || !v.giver) return alertBox('Please fill in who the present is for and who it is from.');
+      $('#save').disabled = true;
+      try {
+        const { present } = await api(`/api/presents/${p.id}`, { method: 'PUT', body: { ...v, version: p.version } });
+        replacePresent(present); closeSheet(); toast(`Saved #${present.number}`);
+      } catch (e) {
+        $('#save').disabled = false;
+        if (e.status === 409 && e.data?.present) {
+          replacePresent(e.data.present);
+          const c = e.data.present;
+          alertBox(`<b>${esc(c.updated_by_name)}</b> changed this present ${fmtDate(c.updated_at)} while you were editing. It now says: For <b>${esc(c.recipient)}</b>, From <b>${esc(c.giver)}</b>${c.message ? ', “' + esc(c.message) + '”' : ''}.<br><button class="btn ghost small" id="reload" style="margin-top:8px">Load their version</button>`, 'warn');
+          $('#reload').onclick = () => openEdit(c);
+        } else if (e.status === 404) { alertBox(esc(e.message)); loadPresents(true); }
+        else alertBox(esc(e.message));
+      }
+    };
+    $('#remove').onclick = async () => {
+      if (!confirm(`Remove present #${p.number}? The number will not be used again.`)) return;
+      try {
+        await api(`/api/presents/${p.id}`, { method: 'DELETE', body: { version: p.version } });
+        state.presents = state.presents.filter((x) => x.id !== p.id); state.total = Math.max(0, (state.total ?? 1) - 1); renderAll(); closeSheet(); toast(`Removed #${p.number}`);
+      } catch (e) {
+        if (e.status === 409 && e.data?.present) { replacePresent(e.data.present); alertBox('Someone else changed this present just now. Check the details and try again.', 'warn'); }
+        else alertBox(esc(e.message));
+      }
+    };
+    try {
+      const { history } = await api(`/api/presents/${p.id}/history`);
+      $('#phist').innerHTML = history.map((h) => evHtml(h, false)).join('') || '<div class="hint">No history.</div>';
+    } catch { $('#phist').innerHTML = '<div class="hint">Could not load history.</div>'; }
+  }
+
+  function openRestore(p) {
+    openSheet(`<h2>Removed present #${p.number}</h2>
+      <p>For <b>${esc(p.recipient)}</b> from <b>${esc(p.giver)}</b></p>
+      ${p.message ? `<div class="msg" style="margin-bottom:12px">${esc(p.message)}</div>` : ''}
+      <p class="hint">Removed by ${esc(p.updated_by_name)} ${fmtDate(p.updated_at)}</p>
+      <div class="row"><button class="btn ghost" id="cancel">Close</button><button class="btn green" id="restore">Put it back</button></div>`);
+    $('#cancel').onclick = closeSheet;
+    $('#restore').onclick = async () => {
+      try {
+        await api(`/api/presents/${p.id}/restore`, { method: 'POST' });
+        closeSheet(); toast(`Restored #${p.number}`); await loadPresents(); renderAdmin();
+      } catch (e) { toast(e.message); }
+    };
+  }
+
+  function replacePresent(p) {
+    const i = state.presents.findIndex((x) => x.id === p.id);
+    if (p.deleted) { if (i >= 0) state.presents.splice(i, 1); }
+    else if (i >= 0) state.presents[i] = p; else state.presents.push(p);
+    renderAll();
+  }
+
+  // ---------- users ----------
+  function linkHtml(name, link) {
+    return `<p>Send this link to <b>${esc(name)}</b>. It signs them in on any device they open it on.</p>
+      <div class="linkbox" id="lk">${esc(link)}</div>
+      <div class="row"><button class="btn green" id="copyLink">Copy link</button>${navigator.share ? '<button class="btn primary" id="shareLink">Share</button>' : ''}</div>
+      <p class="hint">For safety this link is only shown now. You can make a new one any time, which stops this one working.</p>
+      <div style="margin-top:10px"><button class="btn ghost" id="doneLink" style="width:100%">Done</button></div>`;
+  }
+  function wireLink(name, link) {
+    $('#copyLink').onclick = async () => {
+      try { await navigator.clipboard.writeText(link); toast('Link copied'); }
+      catch { const r = document.createRange(); r.selectNode($('#lk')); getSelection().removeAllRanges(); getSelection().addRange(r); toast('Select and copy the link'); }
+    };
+    if ($('#shareLink')) $('#shareLink').onclick = () => navigator.share({ title: 'Present List', text: `Hi ${name}, here is your link to the Christmas present list:`, url: link }).catch(() => {});
+    $('#doneLink').onclick = () => { closeSheet(); renderAdmin(); };
+  }
+
+  function rolesHtml(cur, locked) {
+    const opts = [
+      ['adult', 'Adult', 'Sees and edits the whole list and runs present opening.'],
+      ['child', 'Child', 'Can add presents but only sees the ones they added. No opening screen.'],
+      ['admin', 'Admin', 'Like an adult, and can also add users and make magic links.'],
+    ];
+    return `<div class="roles" role="radiogroup" aria-label="Type of user">${opts.map(([v, t, d]) =>
+      `<label class="role"><input type="radio" name="uRole" value="${v}" ${cur === v ? 'checked' : ''} ${locked ? 'disabled' : ''}><span><b>${t}</b><small>${d}</small></span></label>`).join('')}</div>`;
+  }
+  const roleVal = () => ($('input[name="uRole"]:checked') || {}).value || 'adult';
+
+  function openAddUser() {
+    openSheet(`<h2>Add a user</h2><div id="formAlert"></div>
+      <div class="field"><label for="uName">Name</label><input id="uName" maxlength="60" autocapitalize="words" placeholder="e.g. Aunty Jo"></div>
+      ${rolesHtml('adult')}
+      <div class="row"><button class="btn ghost" id="cancel">Cancel</button><button class="btn green" id="save">Add and make link</button></div>`);
+    $('#cancel').onclick = closeSheet;
+    setTimeout(() => $('#uName').focus(), 260);
+    $('#save').onclick = async () => {
+      const name = $('#uName').value.trim();
+      if (!name) return alertBox('Please enter a name.');
+      try {
+        const r = await api('/api/users', { method: 'POST', body: { name, role: roleVal() } });
+        $('#sheetBody').innerHTML = `<h2>✅ ${esc(r.name)} added</h2>` + linkHtml(r.name, r.link);
+        wireLink(r.name, r.link);
+      } catch (e) { alertBox(esc(e.message)); }
+    };
+  }
+
+  function openUser(u) {
+    const self = u.id === state.me.id;
+    openSheet(`<h2><span class="avatar">${esc(initials(u.name))}</span>${esc(u.name)}</h2><div id="formAlert"></div>
+      <div class="field"><label for="uName">Name</label><input id="uName" maxlength="60" value="${esc(u.name)}"></div>
+      ${rolesHtml(u.is_admin ? 'admin' : u.is_child ? 'child' : 'adult', self)}
+      <label class="switch"><input type="checkbox" id="uActive" ${u.active ? 'checked' : ''} ${self ? 'disabled' : ''}> Can use the list</label>
+      <p class="hint">${u.link_created_at ? 'Current link made ' + fmtDate(u.link_created_at) + '. ' : ''}${u.last_seen_at ? 'Last used ' + fmtDate(u.last_seen_at) + '.' : 'Has not opened their link yet.'}</p>
+      <div class="row"><button class="btn ghost" id="cancel">Close</button><button class="btn green" id="save">Save</button></div>
+      <div style="margin-top:10px"><button class="btn primary" id="newLink" style="width:100%">Make a new magic link</button></div>`);
+    $('#cancel').onclick = closeSheet;
+    $('#save').onclick = async () => {
+      try {
+        await api(`/api/users/${u.id}`, { method: 'PATCH', body: { name: $('#uName').value.trim(), ...(self ? {} : { role: roleVal() }), active: $('#uActive').checked } });
+        if (self) { state.me.name = $('#uName').value.trim(); $('#meName').textContent = state.me.name; }
+        closeSheet(); toast('Saved'); renderAdmin(); loadPresents(true);
+      } catch (e) { alertBox(esc(e.message)); }
+    };
+    $('#newLink').onclick = async () => {
+      if (!confirm(`Make a new link for ${u.name}? Their old link${self ? ', and this device,' : ''} will stop working.`)) return;
+      try {
+        const r = await api(`/api/users/${u.id}/link`, { method: 'POST' });
+        $('#sheetBody').innerHTML = `<h2>New link for ${esc(r.name)}</h2>` + linkHtml(r.name, r.link);
+        wireLink(r.name, r.link);
+      } catch (e) { alertBox(esc(e.message)); }
+    };
+  }
+
+  // ---------- present opening ----------
+  const open = { num: '', present: null, lastDesign: -1 };
+
+  function renderOpenStats() {
+    const total = state.presents.length;
+    const done = state.presents.filter((p) => p.opened_at).length;
+    $('#openCount').textContent = `${done} of ${total} opened`;
+    $('#openBar').style.width = total ? (done / total) * 100 + '%' : '0';
+    const left = state.presents.filter((p) => !p.opened_at).sort((a, b) => a.number - b.number);
+    $('#leftSummary').textContent = left.length ? `Still to open (${left.length})` : 'All presents opened! 🎉';
+    $('#leftNums').innerHTML = left.map((p) => `<button class="num" data-n="${p.number}">#${p.number}<small>for ${esc(p.recipient)}</small></button>`).join('');
+    if (open.present) {
+      const fresh = state.presents.find((p) => p.id === open.present.id);
+      if (fresh) { open.present = fresh; renderOpenedState(); }
+    }
+  }
+
+  function drawNum() {
+    $('#numDisplay').innerHTML = open.num ? esc(open.num) : '<span class="ph">Type the present number</span>';
+  }
+  function padKey(k) {
+    $('#padMsg').textContent = '';
+    if (k === 'del') open.num = open.num.slice(0, -1);
+    else if (k === 'go') return showPresent();
+    else if (open.num.length < 4) open.num = (open.num + k).replace(/^0+/, '');
+    drawNum();
+  }
+  function padError(msg) {
+    $('#padMsg').textContent = msg;
+    const d = $('#numDisplay'); d.classList.remove('shake'); void d.offsetWidth; d.classList.add('shake');
+  }
+
+  async function showPresent() {
+    if (!open.num) return padError('Type a number first.');
+    await loadPresents(true);
+    const p = state.presents.find((x) => x.number === Number(open.num));
+    if (!p) return padError(`There is no present number ${open.num}.`);
+    open.present = p;
+    renderCard(p);
+    $('#openPad').classList.add('hidden');
+    $('#openCard').classList.remove('hidden');
+    window.scrollTo({ top: 0 });
+  }
+
+  function pickDesign() {
+    const count = Math.max(CARDS.length, ART.cards.length);
+    let i;
+    do { i = Math.floor(Math.random() * count); } while (count > 1 && i === open.lastDesign);
+    open.lastDesign = i;
+    const img = ART.cards[i];
+    const svg = CARDS[i % CARDS.length];
+    if (img && img.panel) {
+      const [ink, label] = PANEL_INK[img.panel] || ['#fff', '#ffd54a'];
+      return { art: `<img src="/art/${img.file}" alt="">`, panel: img.panel, ink, label };
+    }
+    return {
+      art: img ? `<img src="/art/${img.file}" alt="">` : `<svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${svg.art()}</svg>`,
+      panel: svg.panel, ink: svg.ink, label: svg.label,
+    };
+  }
+  const nameSize = (n, big) => { const l = n.length; return (big ? (l > 26 ? 22 : l > 16 ? 28 : 36) : (l > 26 ? 18 : l > 16 ? 22 : 28)) + 'px'; };
+  const wordsSize = (m) => { const l = m.length; return (l > 300 ? 20 : l > 180 ? 24 : l > 90 ? 30 : 36) + 'px'; };
+
+  function renderCard(p) {
+    const d = pickDesign();
+    $('#flip').classList.remove('flipped');
+    const f = $('#flip'); f.style.animation = 'none'; void f.offsetWidth; f.style.animation = '';
+    $('#cardFront').innerHTML = `
+      <div class="art">${d.art}<div class="tag"><span>${p.number}</span></div></div>
+      <div class="panel" style="background:${d.panel};color:${d.ink}">
+        <div class="lab" style="color:${d.label}">To</div><div class="nm" style="font-size:${nameSize(p.recipient, true)}">${esc(p.recipient)}</div>
+        <div class="lab" style="color:${d.label}">From</div><div class="nm" style="font-size:${nameSize(p.giver)}">${esc(p.giver)}</div>
+      </div>`;
+    const back = $('#cardBack');
+    back.style.backgroundImage = ART.inside ? `url("/art/${encodeURI(ART.inside)}")` : '';
+    const hol = (pos) => `<svg class="hol" style="${pos}" viewBox="-35 -20 70 46">${holly(0, 0, 1.3)}</svg>`;
+    back.innerHTML = ART.inside ? `<div class="inside"><div class="words" style="font-size:${wordsSize(p.message)}">${esc(p.message)}</div></div>`
+      : `${hol('top:10px;left:8px')}${hol('bottom:10px;right:8px;transform:rotate(180deg)')}
+         <div class="inside"><div class="words" style="font-size:${wordsSize(p.message)}">${esc(p.message)}</div></div>`;
+    $('#msgBtn').classList.toggle('hidden', !p.message);
+    $('#msgBtn').textContent = '💌 Message';
+    renderOpenedState();
+  }
+
+  function renderOpenedState() {
+    const p = open.present;
+    $('#openedNote').innerHTML = p.opened_at ? `✓ Opened · marked by ${esc(p.opened_by_name || '?')} ${fmtDate(p.opened_at)}` : '';
+    const b = $('#openedBtn');
+    b.textContent = p.opened_at ? 'Undo opened' : 'Mark as opened';
+    b.className = 'btn ' + (p.opened_at ? 'ghost' : 'primary');
+  }
+
+  function flipCard() {
+    if (!open.present?.message) return;
+    const on = $('#flip').classList.toggle('flipped');
+    $('#msgBtn').textContent = on ? '↩ Front of card' : '💌 Message';
+  }
+
+  async function toggleOpened() {
+    const p = open.present; const b = $('#openedBtn'); b.disabled = true;
+    try {
+      const { present } = await api(`/api/presents/${p.id}/opened`, { method: 'POST', body: { opened: !p.opened_at } });
+      replacePresent(present); open.present = present; renderOpenedState(); renderOpenStats();
+      if (present.opened_at) toast(`#${present.number} opened 🎉`);
+    } catch (e) { toast(e.message); }
+    b.disabled = false;
+  }
+
+  function resetPad() {
+    if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+    open.num = ''; open.present = null; drawNum(); $('#padMsg').textContent = '';
+    $('#openCard').classList.add('hidden'); $('#openPad').classList.remove('hidden');
+    renderOpenStats();
+  }
+
+  $('#keypad').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) padKey(b.dataset.k); });
+  $('#leftNums').addEventListener('click', (e) => { const b = e.target.closest('[data-n]'); if (b) { open.num = b.dataset.n; drawNum(); showPresent(); } });
+  $('#flip').addEventListener('click', flipCard);
+  $('#msgBtn').addEventListener('click', flipCard);
+  $('#openedBtn').addEventListener('click', toggleOpened);
+  $('#nextBtn').addEventListener('click', resetPad);
+  // Random pick from presents not opened yet, with a short "rolling" number animation.
+  $('#randomBtn').addEventListener('click', async () => {
+    const btn = $('#randomBtn'); btn.disabled = true; $('#padMsg').textContent = '';
+    await loadPresents(true);
+    const left = state.presents.filter((p) => !p.opened_at);
+    if (!left.length) { btn.disabled = false; return padError(state.presents.length ? 'Every present has been opened! 🎉' : 'There are no presents on the list yet.'); }
+    const pick = left[Math.floor(Math.random() * left.length)];
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    for (let i = 0; !reduce && i < 12; i++) {
+      open.num = String(left[Math.floor(Math.random() * left.length)].number); drawNum();
+      await new Promise((r) => setTimeout(r, 50 + i * 12));
+    }
+    open.num = String(pick.number); drawNum();
+    btn.disabled = false;
+    await showPresent();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (state.view !== 'open' || sheetOpen() || e.target.matches('input,textarea')) return;
+    const padVisible = !$('#openPad').classList.contains('hidden');
+    if (padVisible && /^[0-9]$/.test(e.key)) padKey(e.key);
+    else if (padVisible && e.key === 'Backspace') padKey('del');
+    else if (padVisible && e.key === 'Enter') { e.preventDefault(); padKey('go'); }
+    else if (!padVisible && e.key === 'Escape') resetPad();
+    else if (!padVisible && e.key === ' ') { e.preventDefault(); flipCard(); }
+  });
+
+  // ---------- theme image colours ----------
+  const PANEL_INK = { '#fbe5e8': ['#a50d25', '#1f8a4c'], '#d4a537': ['#3b2600', '#a50d25'] };
+  // ---------- menu ----------
+  const ICON = {
+    people: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.6c2.7-.3 4.8 1.3 5.5 4.4"/></svg>',
+    activity: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    admin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>',
+    csv: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>',
+    out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>',
+  };
+  const buildLine = () => (state.build ? `<p class="meta build-no">Build ${esc(state.build)}</p>` : '');
+  function openMenu() {
+    if (state.me.is_child) {
+      openSheet(`<h2>Menu</h2><div class="menu-list"><a class="menu-item" href="/logout">${ICON.out}<span>Sign out on this device</span></a></div>${buildLine()}`);
+      return;
+    }
+    openSheet(`<h2>Menu</h2><div class="menu-list">
+      <button class="menu-item" data-go="people">${ICON.people}<span>People<small>Presents grouped by who they are for or from</small></span></button>
+      <button class="menu-item" data-go="activity">${ICON.activity}<span>History<small>Who added or changed what</small></span></button>
+      ${state.me.is_admin ? `<button class="menu-item" data-go="admin">${ICON.admin}<span>Admin<small>Users, magic links and removed presents</small></span></button>` : ''}
+      <a class="menu-item" href="/api/export.csv">${ICON.csv}<span>Download the list<small>CSV file that opens in Excel</small></span></a>
+      <a class="menu-item" href="/logout">${ICON.out}<span>Sign out on this device</span></a>
+    </div>${buildLine()}`);
+    $('#sheetBody').onclick = (e) => { const b = e.target.closest('[data-go]'); if (b) { closeSheet(); switchView(b.dataset.go); } };
+  }
+
+  // ---------- nav ----------
+  function switchView(v) {
+    state.view = v;
+    for (const s of ['presents', 'open', 'people', 'activity', 'admin']) $('#view-' + s).classList.toggle('hidden', s !== v);
+    const tab = v === 'presents' || v === 'open' ? v : 'menu';
+    $$('#tabs button').forEach((b) => b.classList.toggle('on', (b.dataset.view || 'menu') === tab));
+    $('#fab').classList.toggle('hidden', v === 'admin' || v === 'open');
+    document.body.classList.toggle('opening', v === 'open');
+    if (v === 'open') { resetPad(); loadPresents(true); }
+    if (v === 'people') renderPeople();
+    if (v === 'activity') renderActivity();
+    if (v === 'admin') renderAdmin();
+    window.scrollTo({ top: 0 });
+  }
+  $('#tabs').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.menu) openMenu(); else switchView(b.dataset.view);
+  });
+  $('#fab').addEventListener('click', openAdd);
+  $('#addUserBtn').addEventListener('click', openAddUser);
+
+  boot();
+})();
+</script>
+</body>
+</html>

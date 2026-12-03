@@ -1,6 +1,6 @@
 # Contributing
 
-Anyone at TTA, or any Claude session, should be able to pick this project up
+Anyone in the family, or any Claude session, should be able to pick this project up
 from the repo alone. The docs are part of the product: a change is not done
 until the docs say so.
 
@@ -10,7 +10,7 @@ command; on Windows the same key is called **Enter**.
 
 ## Set up your computer (once)
 
-Do this once on each computer you use. It installs the tools every TTA repo
+Do this once on each computer you use. It installs the tools this repo
 needs: git (keeps track of changes), the GitHub command line `gh` (signs you
 in to GitHub and copies repos down) and Node.js (runs this app and its
 tools). Skip to step 3 of **Sign in to GitHub** if `gh --version`,
@@ -103,10 +103,8 @@ below).
    If it does not, open that address yourself.
 8. Sign in to GitHub if it asks.
 9. Paste the code into the boxes and select **Continue**.
-10. If the page lists **onthink** under **Organization access** with a
-    **Grant** button, select **Grant**.
-11. Select **Authorize github**.
-12. Go back to the terminal. It says **Logged in as** and your GitHub name.
+10. Select **Authorize github**.
+11. Go back to the terminal. It says **Logged in as** and your GitHub name.
     If it says the code expired, go back to step 1.
 
 ### Check the tools
@@ -145,7 +143,7 @@ change until you set them.
    git config --global user.name "Your Name"
    ```
 
-2. Type this with your own TTA email inside the quotes, and press **Return**:
+2. Type this with your own email inside the quotes, and press **Return**:
 
    ```bash
    git config --global user.email "you@thinktechnology.com.au"
@@ -172,20 +170,20 @@ change until you set them.
 
 3. If this is the first time you use this repo on this computer, type this
    and press **Return**. It copies the repo into a folder called
-   `code/<repo>`.
+   `code/gifts`.
 
    ```bash
-   gh repo clone onthink/<repo> code/<repo>
+   gh repo clone calebbright/gifts code/gifts
    ```
 
-   You see `Cloning into 'code/<repo>'...`, then the prompt again. If it
+   You see `Cloning into 'code/gifts'...`, then the prompt again. If it
    says `command not found` or `is not recognized`, do
    [Set up your computer (once)](#set-up-your-computer-once) first. If it
    says the folder already exists, you have it already: go on to step 4.
 4. Type this and press **Return**. It moves you into the repo folder.
 
    ```bash
-   cd ~/code/<repo>
+   cd ~/code/gifts
    ```
 
 5. Type this and press **Return**. It gets the latest version of the repo.
@@ -202,42 +200,38 @@ change until you set them.
    ```
 
    Wait until it says `added` (or `up to date`) and a number of packages.
-7. Type this and press **Return**. It makes your own copy of the local
-   settings file, [.dev.vars.example](.dev.vars.example), called
-   `.dev.vars`.
+7. Type this and press **Return**. It makes an empty copy of the database
+   on your computer, with every table in [migrations/](migrations/).
 
    ```bash
-   cp .dev.vars.example .dev.vars
+   npm run migrate:local
    ```
 
-8. Make a settings key. Type this and press **Return**:
+   It lists `0001_init.sql` to `0004_child.sql` with a tick next to each.
+8. Type this and press **Return**. It starts the app on your computer.
 
    ```bash
-   node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+   npm run dev
    ```
 
-   It prints one line of random letters and numbers. Copy it.
-9. Open `.dev.vars` in a text editor. On a Mac, type `open -e .dev.vars` and
-   press **Return**: it opens in TextEdit. On Windows, type
-   `notepad .dev.vars` and press **Enter**: it opens in Notepad.
-10. Find the line `SETTINGS_KEY=`, click at the end of it and paste the key,
-    so it reads `SETTINGS_KEY=` and then the key with no space.
-11. Save the file (**Command + S** on a Mac, **Ctrl + S** on Windows) and
-    close the editor.
-12. Back in the terminal, type this and press **Return**. It starts the app
-    on your computer.
+9. Wait until it prints `Ready on http://localhost:8787`. Open
+   <http://localhost:8787> in your browser. You see the sign-in screen,
+   because the local database has no users yet.
+10. To add yourself as a local admin, open a second terminal window (on a
+    Mac press **Command + N** in Terminal, on Windows press **Ctrl + Shift + T**),
+    go into the repo folder as in steps 2 and 4, then type this and press
+    **Return**. It adds a user called `Local admin` whose magic link is
+    `http://localhost:8787/l/localdevtoken_abcdefghijklmnop`.
 
     ```bash
-    npm run dev
+    npx wrangler d1 execute DB --local --command "INSERT INTO users (name, is_admin, active, token_hash, link_created_at, created_at) VALUES ('Local admin', 1, 1, '75ae1e668755b367ce30db7e17263507de675c4b467165e34752db11b3cff1d8', datetime('now'), datetime('now'))"
     ```
 
-13. Wait until it prints `Ready on http://localhost:8787`. Open
-    <http://localhost:8787> in your browser. You see the app's home page
-    with the build at the bottom. `/admin` and `/api` answer
-    **Sign in required.** on your computer, because there is no Cloudflare
-    Access in front of it.
-14. To stop the app, click in the terminal and press **Ctrl + C** (on a Mac
-    as well).
+    It says `1 changes`. Open
+    <http://localhost:8787/l/localdevtoken_abcdefghijklmnop>. The link only
+    works on your computer, never on the live site.
+11. To stop the app, click in the first terminal and press **Ctrl + C** (on
+    a Mac as well).
 
 ## Make a change
 
@@ -258,18 +252,18 @@ change until you set them.
    ```
 
    It says `Switched to a new branch`.
-4. Make the change. Staff routes go under `/api` or `/admin` so the Access
-   check covers them. Never loosen the member rule in
-   [src/member.js](src/member.js): only TTA tenant members sign in, and the
-   Entra claims are required. Secrets only pass through Worker secrets or
-   the encrypted settings table.
+4. Make the change. The Worker is [src/worker.js](src/worker.js) and the
+   page is [src/index.html](src/index.html). Everything under `/api` needs a
+   magic link sign-in, and the server, not the page, enforces what a child
+   user can see. Add or update a test in [test/](test/) for any rule you
+   change.
 5. Document it in the same change (see [CLAUDE.md](CLAUDE.md) "Document
    every change"):
    - a [CHANGELOG.md](CHANGELOG.md) section for the build: what, why,
      operator actions (with full steps, or a link to the doc section that has
      them)
    - [docs/CONFIGURATION.md](docs/CONFIGURATION.md) if vars, secrets,
-     bindings, schema, integrations or Access changed
+     bindings, schema or integrations changed
    - [docs/SETUP.md](docs/SETUP.md) if first-time setup changed
 6. Type this and press **Return**. It runs the tests.
 
