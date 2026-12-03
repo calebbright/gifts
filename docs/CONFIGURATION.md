@@ -47,8 +47,8 @@ Set at [Settings > Secrets and variables > Actions](https://github.com/calebbrig
 
 | Name | Kind | Value |
 | --- | --- | --- |
-| `CLOUDFLARE_API_TOKEN` | Secret | A Bright Co API token: Workers Scripts Edit, D1 Edit, Workers Routes Edit on `brightco.au` |
-| `CLOUDFLARE_ACCOUNT_ID` | Secret | `4720a0f8c12a2eedd510a9d67c733bd3` |
+| `CLOUDFLARE_API_TOKEN` | Secret | A Bright Co API token: Workers Scripts Edit, D1 Edit, Workers Routes Edit on `brightco.au`. The Deploy workflow checks it first with [scripts/check-cloudflare-token.sh](../scripts/check-cloudflare-token.sh) |
+| `CLOUDFLARE_ACCOUNT_ID` | Secret | Not used since Build 261203.3. The account ID comes from `account_id` in [wrangler.jsonc](../wrangler.jsonc). It does no harm if it is still set |
 | `DEPLOY_ENABLED` | Variable | `true` turns the Deploy workflow on |
 | `D1_DATABASE` | Variable | `gift-list`. The Deploy workflow applies migrations to it |
 | `APP_HOST` | Variable | `gifts.brightco.au`. The Deploy workflow checks the live build there |

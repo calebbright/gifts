@@ -2,8 +2,8 @@ name: Deploy
 # Deploys main to Cloudflare on every push to main: tests, D1 migrations, then the Worker with the build number.
 # Can also be run by hand from the Actions tab (main only).
 #
-# Off until the repository variable DEPLOY_ENABLED is "true" and the secrets CLOUDFLARE_API_TOKEN and
-# CLOUDFLARE_ACCOUNT_ID (Bright Co) are set (docs/SETUP.md section 1).
+# Off until the repository variable DEPLOY_ENABLED is "true" and the secret CLOUDFLARE_API_TOKEN (a Bright Co token)
+# is set (docs/SETUP.md section 1). The account ID comes from account_id in wrangler.jsonc.
 # Variables: D1_DATABASE = gift-list (applies migrations) and APP_HOST = gifts.brightco.au (checks the live build).
 on:
   push:
@@ -21,7 +21,6 @@ jobs:
     timeout-minutes: 15
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       D1_DATABASE: ${{ vars.D1_DATABASE }}
       APP_HOST: ${{ vars.APP_HOST }}
     steps:
@@ -31,6 +30,10 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm test
+
+      # Says in plain words what the token is missing, before anything is changed.
+      - name: Check the Cloudflare token
+        run: scripts/check-cloudflare-token.sh
 
       - name: Build number
         id: build

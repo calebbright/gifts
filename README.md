@@ -39,6 +39,7 @@ deploys itself.
 | [migrations/](migrations/) | D1 database tables, applied in order by the Deploy workflow |
 | [scripts/import_art.py](scripts/import_art.py) | Loads a theme image into the database |
 | [scripts/build-number.sh](scripts/build-number.sh) | Works out the build number for a deploy |
+| [scripts/check-cloudflare-token.sh](scripts/check-cloudflare-token.sh) | Checks the deploy token can reach Bright Co, the Worker and the database |
 | [test/](test/) | Tests that run the real Worker against an empty local database |
 | [wrangler.jsonc](wrangler.jsonc) | Worker name, address, database binding and settings |
 
