@@ -7,6 +7,26 @@ minutes after its PR merges.
 
 Format per entry: what changed, why, and any operator action needed.
 
+## Build 261203.3 (PR 3)
+
+### Changed
+- The Deploy workflow checks the Cloudflare token first, with the new
+  [scripts/check-cloudflare-token.sh](scripts/check-cloudflare-token.sh).
+  It tests the token, Workers in the Bright Co account, and the `gift-list`
+  D1 database one at a time. If one fails, it lists the accounts the token
+  can reach and the steps to fix it. Before this, a missing permission only
+  showed as code `7403` in the migration step.
+- The Deploy workflow no longer reads the `CLOUDFLARE_ACCOUNT_ID` secret.
+  The account ID comes from `account_id` in [wrangler.jsonc](wrangler.jsonc),
+  which wrangler already used first.
+- [docs/SETUP.md](docs/SETUP.md) section 1 warns that the **Edit Cloudflare
+  Workers** template has no D1 permission, so the **D1 Edit** row must be
+  added.
+
+### Operator actions
+- If the token check fails, follow the steps it prints. They are also in
+  [docs/SETUP.md](docs/SETUP.md) section 1a.
+
 ## Build 261203.2 (PR 2)
 
 ### Changed

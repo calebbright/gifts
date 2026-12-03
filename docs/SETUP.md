@@ -27,7 +27,7 @@ web browser.
 3. Find **Edit Cloudflare Workers** in the list and select **Use template** next to it.
 4. Select the pencil next to the token name at the top and type `GitHub deploy: gifts`.
 5. Under **Permissions**, select **+ Add more**.
-6. Set the new row to **Account**, **D1**, **Edit**.
+6. Set the new row to **Account**, **D1**, **Edit**. Do not skip this: the template does not include D1, and without it every deploy stops with code `7403`.
 7. Under **Account Resources**, choose **Include** and **Bright Co**.
 8. Under **Zone Resources**, choose **Include**, **Specific zone** and **brightco.au**.
 9. Select **Continue to summary**.
@@ -41,11 +41,10 @@ web browser.
 3. In **Name**, type `CLOUDFLARE_API_TOKEN`.
 4. Click in **Secret** and paste the token from 1a (**Command + V** on a Mac, **Ctrl + V** on Windows).
 5. Select **Add secret**.
-6. Select **New repository secret** again.
-7. In **Name**, type `CLOUDFLARE_ACCOUNT_ID`.
-8. In **Secret**, type `4720a0f8c12a2eedd510a9d67c733bd3`.
-9. Select **Add secret**. You now see both names in the **Repository secrets** list. GitHub never shows the values again.
-10. Close the Cloudflare tab.
+6. You now see `CLOUDFLARE_API_TOKEN` in the **Repository secrets** list. GitHub never shows the value again.
+7. Close the Cloudflare tab.
+
+The account ID is not a secret. It is `account_id` in [wrangler.jsonc](../wrangler.jsonc).
 
 ### 1c. Add the GitHub variables
 
@@ -68,7 +67,7 @@ web browser.
 4. Wait about a minute, then refresh the page. A new run appears at the top.
 5. Wait until it shows a green tick. This takes two to three minutes.
 6. If it shows a red cross instead, select the run, select **deploy**, then open the step with the red cross and read the error:
-   - **Authentication error** or **10000**: the token is wrong or missing a permission. Do 1a and 1b again.
+   - **Check the Cloudflare token** failed: it lists what the token can and cannot reach, and the steps to fix it. Follow them.
    - **Check the live build** failed: the deploy worked but the address did not show the new build in five minutes. Open <https://gifts.brightco.au/api/health> and check it again in a few minutes.
 7. Open <https://gifts.brightco.au/api/health>. It shows `"ok":true` and a `"build"` number such as `261203.0`.
 

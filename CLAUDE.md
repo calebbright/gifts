@@ -60,7 +60,7 @@ test gate, so keep changes small and tested.
 `.github/workflows/deploy.yml` runs on every push to `main`, and can also be
 run by hand (`workflow_dispatch`, `main` only). In order, it:
 
-1. runs `npm ci` and the tests
+1. runs `npm ci` and the tests, then checks the Cloudflare token
 2. works out the build number with `scripts/build-number.sh`
 3. applies D1 migrations: `npx wrangler d1 migrations apply gift-list --remote`
    (when the `D1_DATABASE` variable is set)
@@ -70,8 +70,9 @@ run by hand (`workflow_dispatch`, `main` only). In order, it:
    minutes
 
 It is off until the repository variable `DEPLOY_ENABLED` is `true`. It uses
-the GitHub secrets `CLOUDFLARE_API_TOKEN` (a Bright Co token) and
-`CLOUDFLARE_ACCOUNT_ID` (`4720a0f8c12a2eedd510a9d67c733bd3`).
+the GitHub secret `CLOUDFLARE_API_TOKEN` (a Bright Co token), checked first by
+`scripts/check-cloudflare-token.sh`. The account ID comes from `account_id`
+in `wrangler.jsonc` (`4720a0f8c12a2eedd510a9d67c733bd3`).
 `docs/SETUP.md` section 1 has the steps. A merge
 is usually live within two minutes.
 
