@@ -16,7 +16,8 @@ deploys itself.
 - **Presents.** Add a present and it gets the next number. Numbers are
   never reused, even after a present is removed. The same For and From
   already on the list shows a duplicate warning, and names that are nearly
-  the same (for example `Jon` and `John`) show a hint.
+  the same (for example `Jon` and `John`) show a hint. A 💌 icon marks a
+  present that has a message. Tap the present to read it.
 - **Open.** On Christmas Day, type a present's number. A card shows who it
   is To and From. Tap **Message** to flip the card and read the message.
   **Mark as opened** tracks what has been opened, and

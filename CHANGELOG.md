@@ -7,6 +7,18 @@ minutes after its PR merges.
 
 Format per entry: what changed, why, and any operator action needed.
 
+## Build 261223.4 (PR 4)
+
+### Changed
+- The present list shows a 💌 icon on a present that has a message, instead
+  of the message text. This keeps the list short and stops messages being
+  read before the present is opened. Tap the present to read the message.
+  The removed presents under **Menu > Admin** show the same icon. Search
+  still looks inside messages, and the **Open** screen has not changed.
+
+### Operator actions
+- None.
+
 ## Build 261203.3 (PR 3)
 
 ### Changed
