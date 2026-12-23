@@ -111,6 +111,7 @@ main{max-width:720px;margin:0 auto;padding:14px 16px 24px}
 .line1 b{font-size:16px}
 .msg{margin-top:6px;font-style:italic;color:var(--ink);opacity:.9;white-space:pre-wrap;word-break:break-word;
      background:var(--green-100);border-left:3px solid var(--gold-500);padding:6px 9px;border-radius:6px;font-size:14px}
+.has-msg{flex:none;font-size:22px;line-height:1.15}
 .meta{margin-top:6px;font-size:12px;color:var(--muted)}
 .build-no{text-align:center;margin-top:18px}
 .empty{text-align:center;color:var(--muted);padding:40px 16px}
@@ -805,9 +806,9 @@ loadArt();
           <div><span class="lbl">For</span><b>${esc(p.recipient)}</b></div>
           <div><span class="lbl">From</span><b>${esc(p.giver)}</b></div>
         </div>
-        ${p.message ? `<div class="msg">${esc(p.message)}</div>` : ''}
         <div class="meta">Added by <b>${esc(p.created_by_name || '?')}</b> ${fmtDate(p.created_at)}${updated}${opened}</div>
       </div>
+      ${p.message ? '<span class="has-msg" role="img" aria-label="Has a message" title="Has a message">💌</span>' : ''}
     </button>`;
   }
 
